@@ -1,108 +1,103 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4242F606A332
-	for <qemu-trivial@archiver.kernel.org>; Mon,  7 Dec 2026 14:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84E0606A32F
+	for <qemu-trivial@archiver.kernel.org>; Tue,  8 Dec 2026 16:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SOu8z9ym
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcJDMIih
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xaa7t-0007lW-HF; Mon, 07 Dec 2026 09:55:38 -0500
+	id 1xayPA-00012Q-CU; Tue, 08 Dec 2026 11:51:04 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xaa7q-0007lF-Jq
- for qemu-trivial@nongnu.org; Mon, 07 Dec 2026 09:55:34 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.129.124])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <anisinha@redhat.com>)
- id 1xaa7p-0007BO-20
- for qemu-trivial@nongnu.org; Mon, 07 Dec 2026 09:55:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796655333;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
- b=SOu8z9ymFGZ4rsD+M42VBzxE1QSo7YhCWfuGB7o6zRjrK0J05gkhKr87l96n5JxGvcPI2o
- JRuTHQkZQkP5Yp+Qa61bkwlkeo3i5zgBy2RI9BwlbRHK1F+jB7oco5vkkr0Jffp5PGtP2s
- obqhON538zUiq9VqCog1gc0TRuPBRSA=
-X-MC-Rep: binary re single
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-613-GAPvdHxgMLySnW62pYt_Mw-1; Mon, 7 Dec 2026 14:55:29 +0000
-X-MC-Unique: GAPvdHxgMLySnW62pYt_Mw-1
-X-Mimecast-MFC-AGG-ID: GAPvdHxgMLySnW62pYt_Mw_1796655328
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-341eff9e381so7014200eec.1
- for <qemu-trivial@nongnu.org>; Mon, 07 Dec 2026 06:55:28 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xawJG-00060w-Ci
+ for qemu-trivial@nongnu.org; Tue, 08 Dec 2026 09:36:50 -0500
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
+ id 1xawJD-0008WG-Eu
+ for qemu-trivial@nongnu.org; Tue, 08 Dec 2026 09:36:50 -0500
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-c5572edd73cso166932866b.1
+ for <qemu-trivial@nongnu.org>; Tue, 08 Dec 2026 06:36:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796740605; x=1797345405; darn=nongnu.org;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
+ b=YcJDMIih88VdbmPu0qHALzirijPOiSLnHTzdcHamul2JiTlgNFwYn/hm1EQN3ouR+J
+ wAwNPeLAaj0AL/S1Xp25maD3upu6xKxmLKK8enGE6rb1uCIG/4AActon5oPBurMKeAEM
+ 3+LwSWtJO2cFJIHH0nJd1jlQdgwb9kv6irqKnxcRRK3EOiKYBnZPZCpQdoFkMUPn+FI4
+ pplPdqJUBiGyumdxaulNJcAQsQ5lRLerp0JshU9Fa2uJW3ESiF14h74lnO8gCY8y1kY6
+ CM9pR9z8UzqAUHmTWfF2HoKioJUxNXJw5ubJSZRBu6ZjrOjIY/yBu1LY6I2OoOwV1Y64
+ 70Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796655327; x=1797260127;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
- b=ZiMrDEfU/ecd6Ey7+/oEmDlTWbQkVYnz1+iZzeue/BP7gdky4WsddeKvuBMmHykfhT
- PTxLfrE8CkjWj8XibAzngHf9wfHK/7vLy/3Zn/fKT0/bPcOns9mr1m18eWbLR4Htcadq
- ReShHXvVHJNUBrESMTcgTvtj6bW0sjqyBeT85ntYhpj+hs5uiIu8JjPjf7UQaRRwEy5l
- Tat3URsZ0wncodzjfjgRg5tt0iZVTcb9tU93ihBQiN9Zh5cN9bWHwcTQxdf2RQabqkuO
- xKil/FoNGgj0hnmje31zIitYA++XC4q6sZNvislzSwyXPtP74FayjBV62otSE0cju/kt
- zNGw==
+ d=1e100.net; s=20260707; t=1796740605; x=1797345405;
+ h=to:references:message-id:content-transfer-encoding:cc:date
+ :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
+ b=L0wX6yQDfXv/pUDv+3y4rtfBDBvs/Aa7gSE1So7OK3HJRSdKY28GwWyYf1bw1PJPtL
+ GfG8yUDNSIYwxhjRH8ZF5fcKV8wDV8jUICMJRL2BmAwOp1FRqQiiqAGpgnCuH7tPQqoj
+ ef/vIWk1RK2+sksf3qoiO8c+KzNOnDWf1Y0tKl4N75fKGSkGJ/z3sTvFctq15p6ddc4R
+ iw0SFGqYYpB0SbJyWPqO1B7zukY0DayDdXCq5qouoJpmK+HVFSEBG1VeuQc8Rilf3pyp
+ kgUtNKFcw5GI7So4eyymKpjXOYXdBz3MXb5gHBrri59YyeS/6pLXT/dR3jmIvMuyHlFi
+ 70Dg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHr9wosZfh0F9tFyg8yEsH12ikqlEqMK4WkzlsN+GuG4H2vcYLa2fmETCkbbMzEATp0RyHC73kzhnWWN2g=@nongnu.org
-X-Gm-Message-State: APuU4Z8i26c32ADnRP18iXF9CuxBL4L4wvnraxSgTjGOdvaBf5G/kip0
- QsBY9cgMMBPZiquqD86kCvnQpPc8eD3DRerTEDadImYbAZlYzLpNFV6iDPGl8fx+wEO5LiY+Cbd
- Be7OGe7QVj1J68bmrdt/DtaIlpjijBozXpLlwyIb4jJnk10BEGnVqqC2ibmM=
-X-Gm-Gg: AZFdTZdjOhi2qBfCcuqMtCyVOzY5nt+/kUCY74FLkjHp2rXxmIxb7EGe5CImT3foQRs
- kaGTiCnCHB4ZkSSvrBakYYa3KQ5hc8wLIGbxCu0EbA3wwFcG4g7IVPZlqBgvj1fyGemLEy8FaXi
- zckqgb1QL46tZODAdfPYlQ+Kfj+fIz3gAq4L4gd/vUOo4zb2GnM8IDJrevsQi74Fg+Eb1LvixQ1
- mQfNONW2WpcHZJ/FuYph9nEkj7Ki3RZXzoLXg5zZWjQZrLmEoqtRWiYR93K1PkGv0Um4EiNXH4j
- QEDuXWXJmBtqBZO2djUYDv6/3JQAhIcTUax4F/mX/wQDH6GGTDxxrPUkxKPdl7T+qT/FiqcpXvI
- G+oCQX64Ax4LNFYh3mrmGl6Go721vy46020DffjbkR/iYULQa5x6HP/b8rnijF2hAqMnc/K3vpZ
- 8nu7Qpj7Moig==
-X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id
- a92af1059eb24-1b5d70de060mr10134056c88.16.1796655327463; 
- Mon, 07 Dec 2026 06:55:27 -0800 (PST)
-X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id
- a92af1059eb24-1b5d70de060mr10134028c88.16.1796655326903; 
- Mon, 07 Dec 2026 06:55:26 -0800 (PST)
-Received: from ani-lenovo.lan ([106.219.132.228])
- by smtp.googlemail.com with ESMTPSA id
- a92af1059eb24-1b5d642e254sm36750505c88.4.2026.12.07.06.55.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 06:55:26 -0800 (PST)
-From: Ani Sinha <anisinha@redhat.com>
-To: Paolo Bonzini <pbonzini@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>,
- Zhao Liu <zhao1.liu@intel.com>
-Cc: Ani Sinha <anisinha@redhat.com>, qemu-trivial@nongnu.org,
- kvm@vger.kernel.org, qemu-devel@nongnu.org
-Subject: [PATCH 1/3] sev: cosmetic - add a comment explaining inspection of vm
- state
-Date: Mon,  7 Dec 2026 20:24:25 +0530
-Message-ID: <20261207145431.51847-2-anisinha@redhat.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207145431.51847-1-anisinha@redhat.com>
-References: <20261207145431.51847-1-anisinha@redhat.com>
+ AL+hErGVPyC0+Y1oDYjHjnJ5O3TlxmQBrPASBtdkKxtaHUSYqac6YI93MabmUDQAJWTF3bRIM40ZvUwLXbl8wHw=@nongnu.org
+X-Gm-Message-State: APuU4Z+xKZMEHcdMD8FInCDunle24chJj36TBt/V9Xw5kNP/WL5VIzsP
+ xU50/hBL05bXVfxnR5SXgDW1gHt1Zphozs5tSjEDkPS/O30kuBwzhh32
+X-Gm-Gg: AZFdTZcSxr1fETFGxA6RQGmIyCI+nCNNIvi5EENDzPfBP06CrIDlFGM4X87DHr3kqJm
+ qV7+3VhCG3zRynFGlfPmygpegrvwoM7WOHaWNOw5g4djoqIdozYGM2m2cDNDeUR+oCNzBaakOjM
+ U5hlz+8dwr3j/z9i3O2yxuhQYq9x0MasyS7ZORQhH4305AbUGNB8TcpVlmNr5m7WyXti6iniq8g
+ 7Tw0IbK0/5HY9nWecpPRozEsWtUuehKLMRbNzpe3NgaPHUweahiIkgUc3J1CW+canojUx5EBleG
+ d16dzeGWCAiNvRHhq8Rmve69tHQi9LmpbM6Er75+ElJyz+vhhmYxxUs+GQVFrTl+Dy4cy/CbDia
+ UAT34oB1MDKtSh9Y3PsKGqiSl7vCnElqGBiPvkb9NR1WhlG9WmZXdxS7Oq6nEk+b9KVMeN53cNt
+ Gs/snBzgmaAJNhGxkwghx3Ie9tnzWAZUF9OzrGqx4tcevBDAsDNF4qRiIQIOng9urnq+pOhNMYI
+ THSJLpjknnpvTB9kg04wxk7YQk72MEI5WSpLTBgHZnJuuEwBF7HesMr1UjKdJznUiU+WdHmLHcx
+ Qm1aCmB8ZnUNhcQB8ELqAq6M0RLnAmB+hdbl+9eZl1rWFpHbd5zxfe3xEiBMi2zq41CxgJRd2x/
+ OuBuOsXH4zze8RCZCW3Ex+i3ru/nXwrREjj1ftsjWWwYAfxg6X15Z6hq6tOC5Ew==
+X-Received: by 2002:a17:907:6620:b0:c55:4b8a:c50f with SMTP id
+ a640c23a62f3a-c554b8ace38mr513110066b.13.1796740604901; 
+ Tue, 08 Dec 2026 06:36:44 -0800 (PST)
+Received: from smtpclient.apple (088156177242.warszawa.vectranet.pl.
+ [88.156.177.242]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c55887686e1sm42350066b.43.2026.12.08.06.36.44
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Tue, 08 Dec 2026 06:36:44 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nRvPGbdWwwilDrnToTDQytwIelORk9akgZbrUuRAed0_1796655328
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
-Received-SPF: pass client-ip=170.10.129.124; envelope-from=anisinha@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -30
-X-Spam_score: -3.1
-X-Spam_bar: ---
-X-Spam_report: (-3.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.257,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H5=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
+From: Dmitry Pimenov <sun4qemu@gmail.com>
+In-Reply-To: <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
+Date: Tue, 8 Dec 2026 15:36:33 +0100
+Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
+ Artyom Tarasenko <atar4qemu@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
+References: <20261114162002.1995864-3-sun4qemu@gmail.com>
+ <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
+ <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
+To: pierrick.bouvier@oss.qualcomm.com,
+ Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
+ envelope-from=sun4qemu@gmail.com; helo=mail-ej1-x62e.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Tue, 08 Dec 2026 11:51:03 -0500
 X-BeenThere: qemu-trivial@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,50 +108,87 @@ List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A comment is added that helps to clarify why we are inspecting the guest state
-from a function that is called during the sev guest reset.
+Pierrick, Mark, who should pick up patches for =
+docs/system/target-sparc64.rst ?
 
-CC: qemu-trivial@nongnu.org
-Signed-off-by: Ani Sinha <anisinha@redhat.com>
----
- target/i386/sev.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+If anything is missing, wrong or needs more explanation, please let me =
+know.
+(Also added qemu-trivial to cc. )
 
-diff --git a/target/i386/sev.c b/target/i386/sev.c
-index 604c2255ac..aee771f692 100644
---- a/target/i386/sev.c
-+++ b/target/i386/sev.c
-@@ -2063,6 +2063,22 @@ static void sev_handle_reset(Object *obj, ResetType type)
-     SevCommonState *sev_common = SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
-     SevCommonStateClass *klass = SEV_COMMON_GET_CLASS(sev_common);
- 
-+    /*
-+     * This callback is meant to be executed only for sev-es and sev-snp
-+     * guests that are being reset. When the confidential guest is
-+     * first initialized, the reset callback is called from
-+     * qemu_machine_creation_done() -> qdev_machine_creation_done() ->
-+     * qemu_system_reset() -> pc_machine_reset() -> qemu_devices_reset()
-+     * At that point, qmp_x_exit_preconfig() -> qmp_cont() -> vm_start()
-+     * has not been called yet, so the state of the VM is not in running state
-+     * yet.
-+     * Therefore, this check makes sure that this function bails out in this
-+     * case.
-+     * launch_finish() in vm initialization case is called from
-+     * qpm_cont() -> vm_start() -> vm_prepare_start() -> vm_state_notify()
-+     * which calls handlers registered using qemu_add_vm_change_state_handler()
-+     * including sev_vm_state_change().
-+     */
-     if (!runstate_is_running()) {
-         return;
-     }
--- 
-2.56.0
+This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
+
+Regards,
+Dmitry.
+
+
+> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
+>=20
+> Pierrick, Mark, a gentle ping,
+>=20
+> Artyom: thx for your support, I hope the project will be useful for =
+the QEMU community.
+>=20
+> Regards,
+> Dmitry
+>=20
+>> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> =
+wrote:
+>>=20
+>>=20
+>>=20
+>> =D1=81=D0=B1, 14 =D0=BD=D0=BE=D1=8F=D0=B1. 2026 =D0=B3., 17:21 Dmitry =
+Pimenov <sun4qemu@gmail.com>:
+>> This patch adds the reference to sun4v-qemu-kit; it builds the set
+>> of firmware (hypervisor, OpenBoot and binary set of machine =
+descriptions)
+>> for the Niagara machine based on the OpenSPARC source code archive
+>> with some changes and build tests. The kit can be used instead of
+>> S10image/ firmware.
+>>=20
+>> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
+>>=20
+>> Great work, Dmitry! This is really important step towards making =
+OpenBoot really open.
+>>=20
+>> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
+>>=20
+>> ---
+>>=20
+>> Artyom, Mark, please look at this project.
+>>=20
+>> docs/system/target-sparc64.rst | 4 ++++
+>> 1 file changed, 4 insertions(+)
+>>=20
+>> diff --git a/docs/system/target-sparc64.rst =
+b/docs/system/target-sparc64.rst
+>> index 97e334b930..24d5883cf5 100644
+>> --- a/docs/system/target-sparc64.rst
+>> +++ b/docs/system/target-sparc64.rst
+>> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
+>>                        -nographic -m 256 \
+>>                        -drive =
+if=3Dpflash,readonly=3Don,file=3D/S10image/disk.s10hw2
+>>=20
+>> +Alternatively, sun4v-qemu-kit =
+https://github.com/unix0cc/sun4v-qemu-kit contains
+>> +a set of components (hypervisor, OpenBoot and machine descriptions) =
+for building
+>> +the Niagara firmware based on the OpenSPARC code.
+>> +
+>> QEMU emulates the following peripherals:
+>>=20
+>> -  UltraSparc IIi APB PCI Bridge
+>> --=20
+>> 2.43.0
+>>=20
+>=20
 
 
