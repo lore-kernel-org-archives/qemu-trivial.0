@@ -1,103 +1,53 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84E0606A32F
-	for <qemu-trivial@archiver.kernel.org>; Tue,  8 Dec 2026 16:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAD9606A327
+	for <qemu-trivial@archiver.kernel.org>; Fri, 11 Dec 2026 05:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcJDMIih
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=lxVZIPXz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:MIME-Version:Date:Subject:To:in-reply-to:
+	references; bh=b3UZ2lnrVZWVUnGX3gci7iz9OM5vtX8KoO93Npo2x+c=; b=lxVZIPXzw1aSeN
+	akHcjK8fERgXEzIaZLju942LUTKQ6e8GYpo09MgYEE4J9jI1v6XaL4RjOaKn8ZY19bA4viCqNo0KU
+	+9nWiEAipjibjyv6tvGDmlt0Dwy1N+z3MZkot3pvRPqJ9iBMYwH1yyXL1rj3ZQBK97xxcTU+p/Tp2
+	LVJQDGD4WPLf84avdNgFaeVIJZCQu5dssqNN8gAjm2SXJoVft38sRxc0OwaEmrZMPv2b9J/jhmXiV
+	lkfjHgfYdOvf+vIQLMef+lfjTGb2FBO1XXEZpi1NtMTT39ttdMhat33jdnxb2msT83SJ6ty6J9mef
+	wh36yReUr7cXca78f5jw==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xayPA-00012Q-CU; Tue, 08 Dec 2026 11:51:04 -0500
+	id 1xbssC-0002UF-2S; Fri, 11 Dec 2026 00:08:48 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xawJG-00060w-Ci
- for qemu-trivial@nongnu.org; Tue, 08 Dec 2026 09:36:50 -0500
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <sun4qemu@gmail.com>)
- id 1xawJD-0008WG-Eu
- for qemu-trivial@nongnu.org; Tue, 08 Dec 2026 09:36:50 -0500
-Received: by mail-ej1-x62e.google.com with SMTP id
- a640c23a62f3a-c5572edd73cso166932866b.1
- for <qemu-trivial@nongnu.org>; Tue, 08 Dec 2026 06:36:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796740605; x=1797345405; darn=nongnu.org;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
- b=YcJDMIih88VdbmPu0qHALzirijPOiSLnHTzdcHamul2JiTlgNFwYn/hm1EQN3ouR+J
- wAwNPeLAaj0AL/S1Xp25maD3upu6xKxmLKK8enGE6rb1uCIG/4AActon5oPBurMKeAEM
- 3+LwSWtJO2cFJIHH0nJd1jlQdgwb9kv6irqKnxcRRK3EOiKYBnZPZCpQdoFkMUPn+FI4
- pplPdqJUBiGyumdxaulNJcAQsQ5lRLerp0JshU9Fa2uJW3ESiF14h74lnO8gCY8y1kY6
- CM9pR9z8UzqAUHmTWfF2HoKioJUxNXJw5ubJSZRBu6ZjrOjIY/yBu1LY6I2OoOwV1Y64
- 70Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796740605; x=1797345405;
- h=to:references:message-id:content-transfer-encoding:cc:date
- :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Z4MH7uZKrz1tZkt83itdngwzMw+Zglj3cEnzVbXr8ic=;
- b=L0wX6yQDfXv/pUDv+3y4rtfBDBvs/Aa7gSE1So7OK3HJRSdKY28GwWyYf1bw1PJPtL
- GfG8yUDNSIYwxhjRH8ZF5fcKV8wDV8jUICMJRL2BmAwOp1FRqQiiqAGpgnCuH7tPQqoj
- ef/vIWk1RK2+sksf3qoiO8c+KzNOnDWf1Y0tKl4N75fKGSkGJ/z3sTvFctq15p6ddc4R
- iw0SFGqYYpB0SbJyWPqO1B7zukY0DayDdXCq5qouoJpmK+HVFSEBG1VeuQc8Rilf3pyp
- kgUtNKFcw5GI7So4eyymKpjXOYXdBz3MXb5gHBrri59YyeS/6pLXT/dR3jmIvMuyHlFi
- 70Dg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGVPyC0+Y1oDYjHjnJ5O3TlxmQBrPASBtdkKxtaHUSYqac6YI93MabmUDQAJWTF3bRIM40ZvUwLXbl8wHw=@nongnu.org
-X-Gm-Message-State: APuU4Z+xKZMEHcdMD8FInCDunle24chJj36TBt/V9Xw5kNP/WL5VIzsP
- xU50/hBL05bXVfxnR5SXgDW1gHt1Zphozs5tSjEDkPS/O30kuBwzhh32
-X-Gm-Gg: AZFdTZcSxr1fETFGxA6RQGmIyCI+nCNNIvi5EENDzPfBP06CrIDlFGM4X87DHr3kqJm
- qV7+3VhCG3zRynFGlfPmygpegrvwoM7WOHaWNOw5g4djoqIdozYGM2m2cDNDeUR+oCNzBaakOjM
- U5hlz+8dwr3j/z9i3O2yxuhQYq9x0MasyS7ZORQhH4305AbUGNB8TcpVlmNr5m7WyXti6iniq8g
- 7Tw0IbK0/5HY9nWecpPRozEsWtUuehKLMRbNzpe3NgaPHUweahiIkgUc3J1CW+canojUx5EBleG
- d16dzeGWCAiNvRHhq8Rmve69tHQi9LmpbM6Er75+ElJyz+vhhmYxxUs+GQVFrTl+Dy4cy/CbDia
- UAT34oB1MDKtSh9Y3PsKGqiSl7vCnElqGBiPvkb9NR1WhlG9WmZXdxS7Oq6nEk+b9KVMeN53cNt
- Gs/snBzgmaAJNhGxkwghx3Ie9tnzWAZUF9OzrGqx4tcevBDAsDNF4qRiIQIOng9urnq+pOhNMYI
- THSJLpjknnpvTB9kg04wxk7YQk72MEI5WSpLTBgHZnJuuEwBF7HesMr1UjKdJznUiU+WdHmLHcx
- Qm1aCmB8ZnUNhcQB8ELqAq6M0RLnAmB+hdbl+9eZl1rWFpHbd5zxfe3xEiBMi2zq41CxgJRd2x/
- OuBuOsXH4zze8RCZCW3Ex+i3ru/nXwrREjj1ftsjWWwYAfxg6X15Z6hq6tOC5Ew==
-X-Received: by 2002:a17:907:6620:b0:c55:4b8a:c50f with SMTP id
- a640c23a62f3a-c554b8ace38mr513110066b.13.1796740604901; 
- Tue, 08 Dec 2026 06:36:44 -0800 (PST)
-Received: from smtpclient.apple (088156177242.warszawa.vectranet.pl.
- [88.156.177.242]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55887686e1sm42350066b.43.2026.12.08.06.36.44
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Tue, 08 Dec 2026 06:36:44 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
-From: Dmitry Pimenov <sun4qemu@gmail.com>
-In-Reply-To: <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
-Date: Tue, 8 Dec 2026 15:36:33 +0100
+ (Exim 4.90_1) (envelope-from <stefan@v22024089067283036.luckysrv.de>)
+ id 1xbssA-0002Tn-MS; Fri, 11 Dec 2026 00:08:46 -0500
+Received: from v22024089067283036.luckysrv.de ([89.58.38.52])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <stefan@v22024089067283036.luckysrv.de>)
+ id 1xbss8-0002JV-PW; Fri, 11 Dec 2026 00:08:46 -0500
+Received: by v22024089067283036.luckysrv.de (Postfix, from userid 1000)
+ id 17FF522A957E; Fri, 11 Dec 2026 06:06:38 +0100 (CET)
+To: Richard Henderson <richard.henderson@linaro.org>,
+ John Snow <jsnow@redhat.com>, Cleber Rosa <crosa@redhat.com>
 Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
- Artyom Tarasenko <atar4qemu@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-References: <20261114162002.1995864-3-sun4qemu@gmail.com>
- <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
- <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
-To: pierrick.bouvier@oss.qualcomm.com,
- Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-Received-SPF: pass client-ip=2a00:1450:4864:20::62e;
- envelope-from=sun4qemu@gmail.com; helo=mail-ej1-x62e.google.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+ Stefan Weil <sw@weilnetz.de>
+Subject: [PATCH for-11.2.0] scripts/nsis.py: Update for latest SDL2.dll
+Date: Fri, 11 Dec 2026 06:06:36 +0100
+Message-ID: <20261211050636.209019-1-sw@weilnetz.de>
+X-Mailer: git-send-email 2.47.3
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: none client-ip=89.58.38.52;
+ envelope-from=stefan@v22024089067283036.luckysrv.de;
+ helo=v22024089067283036.luckysrv.de
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ HEADER_FROM_DIFFERENT_DOMAINS=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Tue, 08 Dec 2026 11:51:03 -0500
 X-BeenThere: qemu-trivial@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,88 +57,54 @@ List-Post: <mailto:qemu-trivial@nongnu.org>
 List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
+Reply-to:  Stefan Weil <sw@weilnetz.de>
+From:  Stefan Weil via <qemu-trivial@nongnu.org>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pierrick, Mark, who should pick up patches for =
-docs/system/target-sparc64.rst ?
+MSYS2 now uses SDL3.dll. QEMU still uses SDL2.dll which loads SDL3.dll at runtime.
 
-If anything is missing, wrong or needs more explanation, please let me =
-know.
-(Also added qemu-trivial to cc. )
+Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4894
+Signed-off-by: Stefan Weil <sw@weilnetz.de>
+---
 
-This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
+This is a last minute fix for 11.2.0. I missed the related issue until today.
+
+QEMU should switch from SDL2 to SDL3, but for now this fixes new builds
+of the installer for Windows.
 
 Regards,
-Dmitry.
+Stefan W.
 
+ scripts/nsis.py | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
->=20
-> Pierrick, Mark, a gentle ping,
->=20
-> Artyom: thx for your support, I hope the project will be useful for =
-the QEMU community.
->=20
-> Regards,
-> Dmitry
->=20
->> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> =
-wrote:
->>=20
->>=20
->>=20
->> =D1=81=D0=B1, 14 =D0=BD=D0=BE=D1=8F=D0=B1. 2026 =D0=B3., 17:21 Dmitry =
-Pimenov <sun4qemu@gmail.com>:
->> This patch adds the reference to sun4v-qemu-kit; it builds the set
->> of firmware (hypervisor, OpenBoot and binary set of machine =
-descriptions)
->> for the Niagara machine based on the OpenSPARC source code archive
->> with some changes and build tests. The kit can be used instead of
->> S10image/ firmware.
->>=20
->> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
->>=20
->> Great work, Dmitry! This is really important step towards making =
-OpenBoot really open.
->>=20
->> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
->>=20
->> ---
->>=20
->> Artyom, Mark, please look at this project.
->>=20
->> docs/system/target-sparc64.rst | 4 ++++
->> 1 file changed, 4 insertions(+)
->>=20
->> diff --git a/docs/system/target-sparc64.rst =
-b/docs/system/target-sparc64.rst
->> index 97e334b930..24d5883cf5 100644
->> --- a/docs/system/target-sparc64.rst
->> +++ b/docs/system/target-sparc64.rst
->> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
->>                        -nographic -m 256 \
->>                        -drive =
-if=3Dpflash,readonly=3Don,file=3D/S10image/disk.s10hw2
->>=20
->> +Alternatively, sun4v-qemu-kit =
-https://github.com/unix0cc/sun4v-qemu-kit contains
->> +a set of components (hypervisor, OpenBoot and machine descriptions) =
-for building
->> +the Niagara firmware based on the OpenSPARC code.
->> +
->> QEMU emulates the following peripherals:
->>=20
->> -  UltraSparc IIi APB PCI Bridge
->> --=20
->> 2.43.0
->>=20
->=20
+diff --git a/scripts/nsis.py b/scripts/nsis.py
+index 33069f4a86e..7c6e87d71dc 100644
+--- a/scripts/nsis.py
++++ b/scripts/nsis.py
+@@ -36,6 +36,15 @@ def find_deps(exe_or_dll, search_path, analyzed_deps):
+             continue
+ 
+         analyzed_deps.add(dep)
++
++        # Special case: sdl2-compat loads SDL3.dll at runtime via LoadLibrary
++        # which objdump doesn't detect. We need to explicitly check for it.
++        if dep.upper() == "SDL2.DLL":
++            sdl3_dll = os.path.join(search_path, "SDL3.dll")
++            if os.path.exists(sdl3_dll) and "SDL3.dll" not in analyzed_deps:
++                analyzed_deps.add("SDL3.dll")
++                deps.append(sdl3_dll)
++
+         # locate the dll dependencies recursively
+         analyzed_deps, rdeps = find_deps(dll, search_path, analyzed_deps)
+         deps.extend(rdeps)
+-- 
+2.47.3
 
 
