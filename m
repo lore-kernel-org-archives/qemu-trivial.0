@@ -1,97 +1,119 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D4E606A31D
-	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 14:31:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9D7606A31D
+	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 14:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=K8IjA71M
+	dkim=pass (2048-bit key, unprotected) header.d=rlnm.net header.i=@rlnm.net header.a=rsa-sha256 header.s=fm1 header.b=WEuh03CY;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D9DjRRoT
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xckbC-0000zD-Hr; Sun, 13 Dec 2026 09:31:03 -0500
+	id 1xckuI-0006tZ-P8; Sun, 13 Dec 2026 09:50:36 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xckb5-0000x7-Bj; Sun, 13 Dec 2026 09:30:44 -0500
-Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
+ (Exim 4.90_1) (envelope-from <git@rlnm.net>) id 1xchfJ-00024L-9e
+ for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 06:22:53 -0500
+Received: from fhigh-b7-smtp.messagingengine.com ([202.12.124.158])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xckb3-0003tE-Iz; Sun, 13 Dec 2026 09:30:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
- In-Reply-To:From:References:Cc:To:MIME-Version:Date:Message-ID:Sender:
- Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
- :Resent-To:Resent-Cc:Resent-Message-ID;
- bh=jIytKkjSqeV1EvsXhOUVIwsA3oKX6ox4GKo7z2IjI3I=; b=K8IjA71McWgFbEEvUxcTbLXiXk
- +9oK8LQc36bqQZnoXgg+VWACZoO2c7jnaayiMJTZWPtOufmixa2kErNWN6/pvKnO90KhTbDW0hG6C
- WcSyCFqlh8BpV+FnFX5LBqjVW3Yj7YQgZjm3ArZSAHoDAa7xl745AtSAc6ibjrvI15mE0f5E+DOB7
- 0bvpq/FdqwBOGPH7VNwGJ7vgJZWujJhFSJO9LfEXxT1bwCETAHA1Ixnb3OrtfzXOneroKbBVCWppP
- tHKGOzkx9ksXvU+9kITRbYBZOtodIGSWwdRgLnnTQ4J0sU0LeNH7v5Wlg4uS0loPz4yCzXqi/Gd+I
- F4T852fEANOJ1X26TRUTH6wwsqtHdcxYlIKGhVcTnzHO2tFywwtVI4IRuzBo37o92pONHZKfwIyG+
- VE8jhCxyWS7sh4OW0K7RzNUuih3uyHnfQwKPT1WZd7H/I/xDPx/OE9mZAZRU/iZxCvnBHzRW0Ka/Z
- 7eA2As0tpdb4Yz+ZLTetNtAUEpZXF52xK4V3BYJTZCrJVz2342SnmlBQvJBeeZ8mXKK2iQDfroq+G
- /3BJirv9NFiei9USF3EWaD6Cdw6fAteCdyCzveNkwM07xng5u14hwPsL27xXBRkIdHbFL0sadmdBJ
- 0H0DSs1sS8YFD54Pps3egL8GjWbaVP5ABS21di4aA=;
-Received: from [217.155.175.48] (helo=[10.8.0.6])
- by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
- TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
- (envelope-from <mark.cave-ayland@ilande.co.uk>)
- id 1xcka3-00CXdd-SS; Sun, 13 Dec 2026 14:29:40 +0000
-Message-ID: <55f751f1-d46a-485f-84fb-01616954c000@ilande.co.uk>
-Date: Sun, 13 Dec 2026 14:30:36 +0000
+ (Exim 4.90_1) (envelope-from <git@rlnm.net>) id 1xchfH-0008Ha-F6
+ for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 06:22:53 -0500
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+ by mailfhigh.stl.internal (Postfix) with ESMTP id 1AC1B7A01FC
+ for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 06:22:48 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+ by phl-compute-09.internal (MEProxy); Sun, 13 Dec 2026 06:22:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rlnm.net; h=cc
+ :cc:content-transfer-encoding:content-type:content-type:date
+ :date:from:from:in-reply-to:message-id:mime-version:reply-to
+ :subject:subject:to:to; s=fm1; t=1797160968; x=1797247368; bh=HI
+ h9DTAZQPeic+Vjo4XlXOQAMzs2ZTp5Z/OXV0+uMyg=; b=WEuh03CYiF+4fnm5oq
+ 71+S0nMJ4aH4XD7OOBq5f1UK8t3In2JqVtwHe1G371Xh61WfZu/wSxIW2FddggNk
+ lriI4SezKX2u6J5s1PpHmigiSzY1KAQ0FQ7rsaergBJsANcWTAKJNujJgbuTxsQ9
+ FrhWx47UP7qwhkZRGFcdIuAV0QThI+0TWU38/VUY2VHrtAt6u7qlU5gpPNcYOSb4
+ HhQpgaT1YgEsjDOl53wnzgEjVp0/yZ89YSMsiCdEJvMOtFMbh/Z5oHetERyiTPlu
+ uXOeiX6q58nF++X9adVf1giC8zD/vVIsvcigzS7u7YqnFIy6e0+s0PcH6OvSpvOf
+ CHIQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:cc:content-transfer-encoding
+ :content-type:content-type:date:date:feedback-id:feedback-id
+ :from:from:in-reply-to:message-id:mime-version:reply-to:subject
+ :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; t=1797160968; x=1797247368; bh=HIh9DTAZQPeic+Vjo4XlXOQAMzs2
+ ZTp5Z/OXV0+uMyg=; b=D9DjRRoTV6Hg4AVVoqY1UPqEVXd+6pNP1c7Lyl9+wbN7
+ PK43Y1VygnKmP9lI5vdJ2Mnpr6s9JnW15yJKNsiPVLit/0R8OJVMvBDjsfTLz1cr
+ tj/2bgAopV3L1Dr3VV8V3MdbCp6DAMz2oqLnVh+vpDpYJgei43EOZ6Rrnc8R63Ah
+ fqIB+0zKwPX0R3puQd3CZrQ7pKTRIhJbSwRRShqYhnH9b4Dc2d2ZVAJDQipqs9VQ
+ PrgYYH7H70FZECv4kuJmXm4F0spZJLi5KHgbHAZIr8wuYvX7Pl/R8my8WccA+A66
+ sci55Snqe4BUbOEZTwNM7ZHGzl2GzLbtMY03pnu3BA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=sign d=rlnm.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797160968; d=rlnm.net; mf=PGdpdEBybG5tLm5ldD4=;
+ rt=PHFlbXUtdHJpdmlhbEBub25nbnUub3JnPg==;
+ s=fm1:rsa-sha256:GtCMu3emx0ztgJFwfLi/PL2sKDP4NsQG/wXdkAtDTL7rHx0
+ gFV9m3qDwvGy3RByGKQs1SqN7O/bcgitdVtsDrgqlQ9Fi4gro7YpXVbE4L8+6OiE
+ 5/YSTK8XgPGu+jSaVh+CAFfAXn2w4V0v0faeUKPoqdvUy+MfF51mtd/Yh/FOX1Zl
+ StsGr55B9+PRd+cLZnVstAu0qGNdSa+gNblqZ5qtdnzHkBAhzg8HDe4q3VScQKEg
+ aNmxK4cUFrK3jSXSUFKLigA1Cb8SokHTj2FU57yWfapQLNS18qU9ISWKzjJyYHRu
+ Lid06PxCEWU6GkEX3unZqVIaKm8jkk+TL72F6ag==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+ repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+ action=mi-m=1; hc=10;
+ hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+ from,message-id,mime-version,subject,to;
+Message-Instance: m=1;
+ h=sha256:26Gqlsv/QeWRsUxL4G6ZJPaN+PVFk6zzTa7GDGWPdC8=:uvlXXq1vacG1ViAeCuPnzRoYxLkjW7zNfs6K60rLS40=;
+X-ME-Sender: <xms:B4Aea-3CsUgpIP9XeMyQCqvhBnHXCqJphIRG-8EdrThLQbTILu86iQ>
+ <xme:B4Aea3_TefyKYj0SFodhb-PrK6v236ofZLniZdeMpihtCL-zZfopCn2uXW93VBL1A
+ ynX4WrKjoQIreCMWJr0_uitsV5fQbeZvQv2K_5kvwl2a0TirOBNZhY>
+X-ME-Received: <xmr:B4Aea_O5CbK_3LsJpaaCpE72TapkNndF5wtLlTo3XtIBtnqoBR6v6RxVhwxKHSy9nQ6vfcQCfr1HloKFp43N8ZdbSoVzQsTTc5tX3SErxiM>
+X-ME-Proxy-Cause: dmFkZTExGy6HYC/87S23xlY78oUzdV+5DT9bh0PrmWMQH8PvIQIGWLsIgeXESjFmCAZOz7
+ eOSp8aHN3zDIs+WDcnQM3HBZWznh9lGxt232iFG5tnamPXKQf/kfrTHSdVmfq4ADmtptPI
+ svBeECZVAeoJtq5wZz2DcVth0reXI/NCxmuU0XbkCCpGiA4F8X1MfQuyDkOjfpo/28sC6t
+ tfTkfzY5RoMeMvr+CrLLMz4PsGZrKNQWqYiE7h2woM3T5/58Pm/hmw9SdfeT1XopmiQMbx
+ PxKzIrckqKB907Mm5tYyZcD/7w8+qs/kie9f/JWUw1mWd0zTN2Cufp/4Q3CC5wkEy8EdIC
+ eICdqDs0W4MUiqPN7zufNUzsd0+2NRhGDaWwq2auOfBWuj4owafLzcX1oNmCsP7O4ziXar
+ vw6X09c7xGgNMlNbQovXe4QKOYxccLHevxJENbaWIsLKK8qUqt9Ku33Qm8+dKoGGRUUjpE
+ LgcBb/h7UH23hwHUd3vikOxltXhYbOkC2jw2P+++R1xKwZOOdMWs2Uferd1dUpaL/KsTQn
+ Geb59t7YB6+bxcw79bpxjHQGwox1tMzJ/JyCeXFSOt9WxQaFheFmWA0bEAKV1ZFlGcQQ/e
+ wy/DG4B5IzGY6t/k19iON/KwU4szcgD+CIe3CjWtqlkxLwESyf3lXC8MQeSQ
+X-ME-Proxy: <xmx:B4Aea7eo2TYXCvr5SMfgZ4CAyoffbf99GyFus3kc-o_qRsAoe4FFxw>
+ <xmx:CIAea-X8CliOtOZDVlIMFOZc086Gyiw3Qx-I0E9ucMk5pcSp19ruCA>
+ <xmx:CIAeazjF-xhGFJYl9v48lsEmUr1eOeyWoamwWAo46h_7C4FxvYWEMA>
+ <xmx:CIAea9-QPIyLiiXYdNDk9ZU6so5I6B5R-OgKDNrlcP_14grVWj3zyA>
+ <xmx:CIAea0XiH1xEW9fSW2QCj9xXV6BSuToHwYbaP275NnutEQAAWcAb-_FK>
+Feedback-ID: ia99e48bb:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 06:22:46 -0500 (EST)
+From: Florian Albertz <git@rlnm.net>
+Date: Sun, 13 Dec 2026 12:22:25 +0100
+Subject: [PATCH] gdbstub: avoid reporting stale register values
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Dmitry Pimenov <sun4qemu@gmail.com>, pierrick.bouvier@oss.qualcomm.com
-Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
- Artyom Tarasenko <atar4qemu@gmail.com>
-References: <20261114162002.1995864-3-sun4qemu@gmail.com>
- <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
- <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
- <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-Content-Language: en-US
-From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
-Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
- xsBNBFQJuzwBCADAYvxrwUh1p/PvUlNFwKosVtVHHplgWi5p29t58QlOUkceZG0DBYSNqk93
- 3JzBTbtd4JfFcSupo6MNNOrCzdCbCjZ64ik8ycaUOSzK2tKbeQLEXzXoaDL1Y7vuVO7nL9bG
- E5Ru3wkhCFc7SkoypIoAUqz8EtiB6T89/D9TDEyjdXUacc53R5gu8wEWiMg5MQQuGwzbQy9n
- PFI+mXC7AaEUqBVc2lBQVpAYXkN0EyqNNT12UfDLdxaxaFpUAE2pCa2LTyo5vn5hEW+i3VdN
- PkmjyPvL6DdY03fvC01PyY8zaw+UI94QqjlrDisHpUH40IUPpC/NB0LwzL2aQOMkzT2NABEB
- AAHNME1hcmsgQ2F2ZS1BeWxhbmQgPG1hcmsuY2F2ZS1heWxhbmRAaWxhbmRlLmNvLnVrPsLA
- eAQTAQIAIgUCVAm7PAIbAwYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQW8LFb64PMh9f
- NAgAuc3ObOEY8NbZko72AGrg2tWKdybcMVITxmcor4hb9155o/OWcA4IDbeATR6cfiDL/oxU
- mcmtXVgPqOwtW3NYAKr5g/FrZZ3uluQ2mtNYAyTFeALy8YF7N3yhs7LOcpbFP7tEbkSzoXNG
- z8iYMiYtKwttt40WaheWuRs0ZOLbs6yoczZBDhna3Nj0LA3GpeJKlaV03O4umjKJgACP1c/q
- T2Pkg+FCBHHFP454+waqojHp4OCBo6HyK+8I4wJRa9Z0EFqXIu8lTDYoggeX0Xd6bWeCFHK3
- DhD0/Xi/kegSW33unsp8oVcM4kcFxTkpBgj39dB4KwAUznhTJR0zUHf63M7ATQRUCbs8AQgA
- y7kyevA4bpetM/EjtuqQX4U05MBhEz/2SFkX6IaGtTG2NNw5wbcAfhOIuNNBYbw6ExuaJ3um
- 2uLseHnudmvN4VSJ5Hfbd8rhqoMmmO71szgT/ZD9MEe2KHzBdmhmhxJdp+zQNivy215j6H27
- 14mbC2dia7ktwP1rxPIX1OOfQwPuqlkmYPuVwZP19S4EYnCELOrnJ0m56tZLn5Zj+1jZX9Co
- YbNLMa28qsktYJ4oU4jtn6V79H+/zpERZAHmH40IRXdR3hA+Ye7iC/ZpWzT2VSDlPbGY9Yja
- Sp7w2347L5G+LLbAfaVoejHlfy/msPeehUcuKjAdBLoEhSPYzzdvEQARAQABwsBfBBgBAgAJ
- BQJUCbs8AhsMAAoJEFvCxW+uDzIfabYIAJXmBepHJpvCPiMNEQJNJ2ZSzSjhic84LTMWMbJ+
- opQgr5cb8SPQyyb508fc8b4uD8ejlF/cdbbBNktp3BXsHlO5BrmcABgxSP8HYYNsX0n9kERv
- NMToU0oiBuAaX7O/0K9+BW+3+PGMwiu5ml0cwDqljxfVN0dUBZnQ8kZpLsY+WDrIHmQWjtH+
- Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
- KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
- imgcU9TTGC5qd9g=
-In-Reply-To: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 217.155.175.48
-X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
-Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
-X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
-X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
-Received-SPF: pass client-ip=2001:41c9:1:41f::167;
- envelope-from=mark.cave-ayland@ilande.co.uk; helo=mail.ilande.co.uk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-fix-gdbstub-register-request-v1-1-65351dd71e95@rlnm.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQoCMQyE4VdZcjZgK1H0VcSD7Y41HlZtWhGWf
+ Xej3uaD4Z/JUBVGh2Gmipea3idHWA2Ur+epgHV0U1zHbYhhwxd9cxmTtZ64oqg1VB/PDmssQWQ
+ vGTskIU88Kvz/yx9Pf1tPN+T2bdKyfADnXJO0gAAAAA==
+X-Change-ID: 20261213-fix-gdbstub-register-request-515595ce7eb5
+To: qemu-devel@nongnu.org
+Cc: =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
+ =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
+ qemu-trivial@nongnu.org, Florian Albertz <git@rlnm.net>
+X-Mailer: b4 0.15.2
+Received-SPF: pass client-ip=202.12.124.158; envelope-from=git@rlnm.net;
+ helo=fhigh-b7-smtp.messagingengine.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sun, 13 Dec 2026 09:50:28 -0500
 X-BeenThere: qemu-trivial@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,81 +124,62 @@ List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 08/12/2026 14:36, Dmitry Pimenov wrote:
 
-> Pierrick, Mark, who should pick up patches for docs/system/target-sparc64.rst ?
-> 
-> If anything is missing, wrong or needs more explanation, please let me know.
-> (Also added qemu-trivial to cc. )
-> 
-> This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
-> 
-> Regards,
-> Dmitry.
 
-That's fine, I can queue this along with your other patch when the 12.0 branch opens.
+---
+When connecting to qemu using the gdb stub, the lldb debugger uses `p`
+messages to retrieve single register values. This is in contrast to 
+gdb, which always uses `g` messages to retrieve all registers at once.
 
->> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
->>
->> Pierrick, Mark, a gentle ping,
->>
->> Artyom: thx for your support, I hope the project will be useful for the QEMU community.
->>
->> Regards,
->> Dmitry
->>
->>> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> wrote:
->>>
->>>
->>>
->>> сб, 14 нояб. 2026 г., 17:21 Dmitry Pimenov <sun4qemu@gmail.com>:
->>> This patch adds the reference to sun4v-qemu-kit; it builds the set
->>> of firmware (hypervisor, OpenBoot and binary set of machine descriptions)
->>> for the Niagara machine based on the OpenSPARC source code archive
->>> with some changes and build tests. The kit can be used instead of
->>> S10image/ firmware.
->>>
->>> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
->>>
->>> Great work, Dmitry! This is really important step towards making OpenBoot really open.
->>>
->>> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
->>>
->>> ---
->>>
->>> Artyom, Mark, please look at this project.
->>>
->>> docs/system/target-sparc64.rst | 4 ++++
->>> 1 file changed, 4 insertions(+)
->>>
->>> diff --git a/docs/system/target-sparc64.rst b/docs/system/target-sparc64.rst
->>> index 97e334b930..24d5883cf5 100644
->>> --- a/docs/system/target-sparc64.rst
->>> +++ b/docs/system/target-sparc64.rst
->>> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
->>>                         -nographic -m 256 \
->>>                         -drive if=pflash,readonly=on,file=/S10image/disk.s10hw2
->>>
->>> +Alternatively, sun4v-qemu-kit https://github.com/unix0cc/sun4v-qemu-kit contains
->>> +a set of components (hypervisor, OpenBoot and machine descriptions) for building
->>> +the Niagara firmware based on the OpenSPARC code.
->>> +
->>> QEMU emulates the following peripherals:
->>>
->>> -  UltraSparc IIi APB PCI Bridge
->>> -- 
->>> 2.43.0
+Due to a missing `cpu_synchronize_state` call, qemus handler for `p`
+messages currently reports stale values, resulting in broken lldb
+behavior.
 
-ATB,
+Some additional information (including packet logs of comparable gdb
+and llvm sessions) can be found in the linked gitlab work item.
 
-Mark.
+I failed to add a test because as far as I can tell, gdb only sends
+`p` messages as a fallback and I found no easy way to provoke it to
+send one inside a test.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5157
+Signed-off-by: Florian Albertz <git@rlnm.net>
+---
+ gdbstub/gdbstub.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
+index 38fe56a5d3..b5b4984948 100644
+--- a/gdbstub/gdbstub.c
++++ b/gdbstub/gdbstub.c
+@@ -1247,6 +1247,7 @@ static void handle_get_reg(GArray *params, void *user_ctx)
+         return;
+     }
+ 
++    cpu_synchronize_state(gdbserver_state.g_cpu);
+     reg_size = gdb_read_register(gdbserver_state.g_cpu,
+                                  gdbserver_state.mem_buf,
+                                  gdb_get_cmd_param(params, 0)->val_ull);
+@@ -2521,4 +2522,3 @@ void gdb_create_default_process(GDBState *s)
+     process->attached = false;
+     process->target_xml = NULL;
+ }
+-
+
+---
+base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+change-id: 20261213-fix-gdbstub-register-request-515595ce7eb5
+
+Best regards,
+--  
+Florian Albertz <git@rlnm.net>
 
 
