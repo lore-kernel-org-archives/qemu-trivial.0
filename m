@@ -1,111 +1,95 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 044DA606A31D
-	for <qemu-trivial@archiver.kernel.org>; Fri, 11 Dec 2026 06:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D4E606A31D
+	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 14:31:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BsMNkWVm
+	dkim=fail reason="signature verification failed" (4096-bit key) header.d=ilande.co.uk header.i=@ilande.co.uk header.a=rsa-sha256 header.s=20220518 header.b=K8IjA71M
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xbtoO-0000W8-6g; Fri, 11 Dec 2026 01:08:56 -0500
+	id 1xckbC-0000zD-Hr; Sun, 13 Dec 2026 09:31:03 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xbtoK-0000Vg-KJ
- for qemu-trivial@nongnu.org; Fri, 11 Dec 2026 01:08:52 -0500
-Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <marcandre.lureau@gmail.com>)
- id 1xbtoI-0006jz-Ps
- for qemu-trivial@nongnu.org; Fri, 11 Dec 2026 01:08:52 -0500
-Received: by mail-dl1-x1229.google.com with SMTP id
- a92af1059eb24-1b5ade5e0c1so1331670c88.1
- for <qemu-trivial@nongnu.org>; Thu, 10 Dec 2026 22:08:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796969327; cv=none;
- d=google.com; s=arc-20260327;
- b=cBl3Ty4FR4dVSHtJhyMvmfzGepT+zWhBX3mI0FyqMCJcqccCkrPOwDZCJqy8HgMNHd
- GzFKn49jYGftG1bQskm+QvAjcdx68aoezt7S4BiIqOAcSy0ueIHRyrc759nUNl617gaU
- Hv6I7XPsRAN7ZSfiVrIZp19TiQxz4hzzkwVMI4ETJcWvPQinHWmB5gvn01/iszMkbl/n
- ebq1Fh5I7NaoOq7wa6v/E0VfJwR5cKimnlJVzOcJ9lDU2utXe2HljBKIVngMKAPrIiZ6
- iVr8Q2tSFvsDbVxnAdFZl9a3Fso79T7v5aMbMiTn8QC0SNCkHy+YCaczFGfrTWtg3d9O
- S+6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- fh=JBL6y/sgTlAha/KgZ6otNKvbFPrrwtePzUjQz5B0oW0=;
- b=cb6MhWUF22hwiyyhzCOecRhuXIrJjVX+91v2VFEc6pSZlLzHqZO3pXIsw+p6/BPGFN
- 8tDdjR7KvfCtPKo+t8zY1UemZnrYW5JmR/i+T7BcXQ6gSsYUcqTn5eoEtdAoTF5Upe7e
- 8W5mr5hTFyjc3XsSolBFa8k7mqoBLmTVHzGP93gJHsY7sv5fIwse4B3TqXgzGKsxAcpy
- +QnafqkiL/DmbZXESAhferTxCaz9RHGphELV5RLaKJH0PCRRQpBRmaW0SiAeg52kc4cr
- vN9xCd9dIuZ4wc55F+Ybj2KCEwnu4k5FyV88bhwQnsgv1f/XaWFM1g/Sv++BrIUvDweo
- gW7g==; darn=nongnu.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796969327; x=1797574127; darn=nongnu.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- b=BsMNkWVmZTHZEc7T6Sd3cnL6KAEGcMO9iuT5/bvkmHgMIlmM4hayMtxRX1BGU2l20x
- GptMglhnIpRu5DYHD6o/5XHwUijND3iGCdAxBVWbSJbblk/jYavhqm8Lxw/l/vAIiT1q
- i3HzSTppg1gktNtOYRBuW4ZqDcCosJs5jZF2lUMf7r7+J6fl5XJgjXcP370M40D1SHWF
- 9Fdki52zjrrvEloXSGwb4fZapL9SlqXv5IoW2WIOSpQuvA62El+zkIyrjRP35SshcieO
- tLlCV7NpK2sgG6hF+QE+2TQ+SxRRudHu8BRkroaA6VmCvsNdBIXQIgKJ7TORW9skrG3V
- MF8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796969327; x=1797574127;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=z5WULe4WPi5mj3bNThduxJ40nNNfgY3QcmzFtxChH/Y=;
- b=qTFsplMqS+F721ZqkLjS2vtIJG4SEdEjG38bEHBpyBlGXOCC+fv0pILPGaaZbvqUvY
- kRqms0P9a4n4wYZ0DA08qD0B25ZMnXRXUr1AVwlFWuzP5rkD7T0ocJxPo1zKaNCtWzSr
- 9RfFPnhciJkGguNqyyE7+5LrTtzMikz9ozPcaHSwSoHXFwdJ4GZFIYKXGZ2OUCPWRnQs
- Uxj+p601p8nDU3dqPZcb8NloeyFpQGQpRtAew7/r+8ENJ6DTtFrRgU8XFhUeehei6Swz
- OhBV2Y48PkBGCkuk81eAKxuCTldP5ud9u4h7TUmyRZ09tp5dPfqMJ6k16cQluDfSq9yT
- z6xA==
-X-Forwarded-Encrypted: i=1;
- AL+hErEdVMmdQygCP1O4VI30FlvPHfocTdSr8DRkf6+wdjiZjw2aBktjTb6HpkIErSXbhF6MzAhQYkNkJrydOkQ=@nongnu.org
-X-Gm-Message-State: AB4q+uG0MThfx5V4pOYjkDqg+3bF2m4rspkw1dzeSgjGy02cF+edwaZI
- q+yhn519YuAqW1HMLhepwjUWoc8Wr6O/kWlZJSMpDh8GEhh9w3zYbOEnsXMwQgq9hZfxKbBESnT
- w0GEznp37PIr/YM3SbjYVdE+/N3aEsQE=
-X-Gm-Gg: AZFdTZfUt5GvOC4E0v1wfaAGrl+wFJf0X/Hc3Ae7k0U2/9J7pmgHyyJwh0XrWrs7/rO
- EX+4UJgoc0iWxCZ3ILV40ZTsH5v1uLBW/9vGWoXEM61RKBRQeVZNzS7NhmhhrXhj+JfD+qaExFv
- iHM6/R1t1GT0jRGr/E1HwYW8RV3Q2Q7OA45h1pPMU7291exBERWYflOvc+I7sk0YYL/9ACyxrZA
- YjMe+4rOJk8fKX/PWoScHAsm4cp5NH5pHy5vuanivebg5XlAq/x3kW2GGFV95sxPFcwGMVL64Bs
- ++idXidJE4k9i6tvGxkOntDRWjB04CYmw+fR7YPGzt9LJqYSrK6VLixYOW/jj0cF8VbqNx2Jcf/
- LTl/1etCKMrnNA+LNec3JZOyADyB4Sk/yBxwbnduGd2m4Ljufh8if//FQrXM02i+1VajcB6UPiE
- gQcyI4BjKTlKwUOQ==
-X-Received: by 2002:a05:7300:220d:b0:387:13e7:d0bf with SMTP id
- 5a478bee46e88-389e35d85c1mr1494747eec.12.1796969327301; Thu, 10 Dec 2026
- 22:08:47 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xckb5-0000x7-Bj; Sun, 13 Dec 2026 09:30:44 -0500
+Received: from mail.ilande.co.uk ([2001:41c9:1:41f::167])
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xckb3-0003tE-Iz; Sun, 13 Dec 2026 09:30:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=ilande.co.uk; s=20220518; h=Subject:Content-Transfer-Encoding:Content-Type:
+ In-Reply-To:From:References:Cc:To:MIME-Version:Date:Message-ID:Sender:
+ Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+ :Resent-To:Resent-Cc:Resent-Message-ID;
+ bh=jIytKkjSqeV1EvsXhOUVIwsA3oKX6ox4GKo7z2IjI3I=; b=K8IjA71McWgFbEEvUxcTbLXiXk
+ +9oK8LQc36bqQZnoXgg+VWACZoO2c7jnaayiMJTZWPtOufmixa2kErNWN6/pvKnO90KhTbDW0hG6C
+ WcSyCFqlh8BpV+FnFX5LBqjVW3Yj7YQgZjm3ArZSAHoDAa7xl745AtSAc6ibjrvI15mE0f5E+DOB7
+ 0bvpq/FdqwBOGPH7VNwGJ7vgJZWujJhFSJO9LfEXxT1bwCETAHA1Ixnb3OrtfzXOneroKbBVCWppP
+ tHKGOzkx9ksXvU+9kITRbYBZOtodIGSWwdRgLnnTQ4J0sU0LeNH7v5Wlg4uS0loPz4yCzXqi/Gd+I
+ F4T852fEANOJ1X26TRUTH6wwsqtHdcxYlIKGhVcTnzHO2tFywwtVI4IRuzBo37o92pONHZKfwIyG+
+ VE8jhCxyWS7sh4OW0K7RzNUuih3uyHnfQwKPT1WZd7H/I/xDPx/OE9mZAZRU/iZxCvnBHzRW0Ka/Z
+ 7eA2As0tpdb4Yz+ZLTetNtAUEpZXF52xK4V3BYJTZCrJVz2342SnmlBQvJBeeZ8mXKK2iQDfroq+G
+ /3BJirv9NFiei9USF3EWaD6Cdw6fAteCdyCzveNkwM07xng5u14hwPsL27xXBRkIdHbFL0sadmdBJ
+ 0H0DSs1sS8YFD54Pps3egL8GjWbaVP5ABS21di4aA=;
+Received: from [217.155.175.48] (helo=[10.8.0.6])
+ by mail.ilande.co.uk with esmtpsa (TLS1.3) tls
+ TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (Exim 4.94.2)
+ (envelope-from <mark.cave-ayland@ilande.co.uk>)
+ id 1xcka3-00CXdd-SS; Sun, 13 Dec 2026 14:29:40 +0000
+Message-ID: <55f751f1-d46a-485f-84fb-01616954c000@ilande.co.uk>
+Date: Sun, 13 Dec 2026 14:30:36 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211050636.209019-1-sw@weilnetz.de>
-In-Reply-To: <20261211050636.209019-1-sw@weilnetz.de>
-From: =?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@gmail.com>
-Date: Fri, 11 Dec 2026 10:08:34 +0400
-X-Gm-Features: Aa3M54rhNEXhvzSeRbwQo4Mu6uS6cT4JKlUir-z6eg1zmKxVmRTU995bXKmoSZc
-Message-ID: <CAJ+F1CKLE71tXEMK=xN5b4acGzTaaHFCA6En3SgkeyEowJeHUw@mail.gmail.com>
-Subject: Re: [PATCH for-11.2.0] scripts/nsis.py: Update for latest SDL2.dll
-To: Stefan Weil <sw@weilnetz.de>
-Cc: Richard Henderson <richard.henderson@linaro.org>,
- John Snow <jsnow@redhat.com>, 
- Cleber Rosa <crosa@redhat.com>, qemu-devel@nongnu.org, qemu-trivial@nongnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1229;
- envelope-from=marcandre.lureau@gmail.com; helo=mail-dl1-x1229.google.com
+User-Agent: Mozilla Thunderbird
+To: Dmitry Pimenov <sun4qemu@gmail.com>, pierrick.bouvier@oss.qualcomm.com
+Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
+ Artyom Tarasenko <atar4qemu@gmail.com>
+References: <20261114162002.1995864-3-sun4qemu@gmail.com>
+ <CAAM0arP89Yr1fU5r5KPxLqAGnUt6QAy3uta7Ztoj_jm5CBZaPg@mail.gmail.com>
+ <B2788CCD-4F6C-4D7D-867D-02E654E0DB15@gmail.com>
+ <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
+Content-Language: en-US
+From: Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>
+Autocrypt: addr=mark.cave-ayland@ilande.co.uk; keydata=
+ xsBNBFQJuzwBCADAYvxrwUh1p/PvUlNFwKosVtVHHplgWi5p29t58QlOUkceZG0DBYSNqk93
+ 3JzBTbtd4JfFcSupo6MNNOrCzdCbCjZ64ik8ycaUOSzK2tKbeQLEXzXoaDL1Y7vuVO7nL9bG
+ E5Ru3wkhCFc7SkoypIoAUqz8EtiB6T89/D9TDEyjdXUacc53R5gu8wEWiMg5MQQuGwzbQy9n
+ PFI+mXC7AaEUqBVc2lBQVpAYXkN0EyqNNT12UfDLdxaxaFpUAE2pCa2LTyo5vn5hEW+i3VdN
+ PkmjyPvL6DdY03fvC01PyY8zaw+UI94QqjlrDisHpUH40IUPpC/NB0LwzL2aQOMkzT2NABEB
+ AAHNME1hcmsgQ2F2ZS1BeWxhbmQgPG1hcmsuY2F2ZS1heWxhbmRAaWxhbmRlLmNvLnVrPsLA
+ eAQTAQIAIgUCVAm7PAIbAwYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQW8LFb64PMh9f
+ NAgAuc3ObOEY8NbZko72AGrg2tWKdybcMVITxmcor4hb9155o/OWcA4IDbeATR6cfiDL/oxU
+ mcmtXVgPqOwtW3NYAKr5g/FrZZ3uluQ2mtNYAyTFeALy8YF7N3yhs7LOcpbFP7tEbkSzoXNG
+ z8iYMiYtKwttt40WaheWuRs0ZOLbs6yoczZBDhna3Nj0LA3GpeJKlaV03O4umjKJgACP1c/q
+ T2Pkg+FCBHHFP454+waqojHp4OCBo6HyK+8I4wJRa9Z0EFqXIu8lTDYoggeX0Xd6bWeCFHK3
+ DhD0/Xi/kegSW33unsp8oVcM4kcFxTkpBgj39dB4KwAUznhTJR0zUHf63M7ATQRUCbs8AQgA
+ y7kyevA4bpetM/EjtuqQX4U05MBhEz/2SFkX6IaGtTG2NNw5wbcAfhOIuNNBYbw6ExuaJ3um
+ 2uLseHnudmvN4VSJ5Hfbd8rhqoMmmO71szgT/ZD9MEe2KHzBdmhmhxJdp+zQNivy215j6H27
+ 14mbC2dia7ktwP1rxPIX1OOfQwPuqlkmYPuVwZP19S4EYnCELOrnJ0m56tZLn5Zj+1jZX9Co
+ YbNLMa28qsktYJ4oU4jtn6V79H+/zpERZAHmH40IRXdR3hA+Ye7iC/ZpWzT2VSDlPbGY9Yja
+ Sp7w2347L5G+LLbAfaVoejHlfy/msPeehUcuKjAdBLoEhSPYzzdvEQARAQABwsBfBBgBAgAJ
+ BQJUCbs8AhsMAAoJEFvCxW+uDzIfabYIAJXmBepHJpvCPiMNEQJNJ2ZSzSjhic84LTMWMbJ+
+ opQgr5cb8SPQyyb508fc8b4uD8ejlF/cdbbBNktp3BXsHlO5BrmcABgxSP8HYYNsX0n9kERv
+ NMToU0oiBuAaX7O/0K9+BW+3+PGMwiu5ml0cwDqljxfVN0dUBZnQ8kZpLsY+WDrIHmQWjtH+
+ Ir6VauZs5Gp25XLrL6bh/SL8aK0BX6y79m5nhfKI1/6qtzHAjtMAjqy8ChPvOqVVVqmGUzFg
+ KPsrrIoklWcYHXPyMLj9afispPVR8e0tMKvxzFBWzrWX1mzljbBlnV2n8BIwVXWNbgwpHSsj
+ imgcU9TTGC5qd9g=
+In-Reply-To: <E8EF7DEC-99B2-4FD8-BFEB-352A4CA34307@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 217.155.175.48
+X-SA-Exim-Mail-From: mark.cave-ayland@ilande.co.uk
+Subject: Re: [PATCH] docs/system/target-sparc64: mention sun4v-qemu-kit
+X-SA-Exim-Version: 4.2.1 (built Sat, 13 Feb 2021 17:57:42 +0000)
+X-SA-Exim-Scanned: Yes (on mail.ilande.co.uk)
+Received-SPF: pass client-ip=2001:41c9:1:41f::167;
+ envelope-from=mark.cave-ayland@ilande.co.uk; helo=mail.ilande.co.uk
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-trivial@nongnu.org
@@ -118,69 +102,81 @@ List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 9:09=E2=80=AFAM Stefan Weil via qemu development
-<qemu-devel@nongnu.org> wrote:
->
-> MSYS2 now uses SDL3.dll. QEMU still uses SDL2.dll which loads SDL3.dll at=
- runtime.
->
-> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4894
-> Signed-off-by: Stefan Weil <sw@weilnetz.de>
+On 08/12/2026 14:36, Dmitry Pimenov wrote:
 
-Reviewed-by: Marc-Andr=C3=A9 Lureau <marcandre.lureau@redhat.com>
-
-> ---
->
-> This is a last minute fix for 11.2.0. I missed the related issue until to=
-day.
->
-> QEMU should switch from SDL2 to SDL3, but for now this fixes new builds
-> of the installer for Windows.
->
+> Pierrick, Mark, who should pick up patches for docs/system/target-sparc64.rst ?
+> 
+> If anything is missing, wrong or needs more explanation, please let me know.
+> (Also added qemu-trivial to cc. )
+> 
+> This patch is Acked-by Artyom Tarasenko, Sun4v/niagara maintainer
+> 
 > Regards,
-> Stefan W.
->
->  scripts/nsis.py | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/scripts/nsis.py b/scripts/nsis.py
-> index 33069f4a86e..7c6e87d71dc 100644
-> --- a/scripts/nsis.py
-> +++ b/scripts/nsis.py
-> @@ -36,6 +36,15 @@ def find_deps(exe_or_dll, search_path, analyzed_deps):
->              continue
->
->          analyzed_deps.add(dep)
-> +
-> +        # Special case: sdl2-compat loads SDL3.dll at runtime via LoadLi=
-brary
-> +        # which objdump doesn't detect. We need to explicitly check for =
-it.
-> +        if dep.upper() =3D=3D "SDL2.DLL":
-> +            sdl3_dll =3D os.path.join(search_path, "SDL3.dll")
-> +            if os.path.exists(sdl3_dll) and "SDL3.dll" not in analyzed_d=
-eps:
-> +                analyzed_deps.add("SDL3.dll")
-> +                deps.append(sdl3_dll)
-> +
->          # locate the dll dependencies recursively
->          analyzed_deps, rdeps =3D find_deps(dll, search_path, analyzed_de=
-ps)
->          deps.extend(rdeps)
-> --
-> 2.47.3
->
->
+> Dmitry.
 
+That's fine, I can queue this along with your other patch when the 12.0 branch opens.
 
---=20
-Marc-Andr=C3=A9 Lureau
+>> On 23 Nov 2026, at 10:23, Dmitry Pimenov <sun4qemu@gmail.com> wrote:
+>>
+>> Pierrick, Mark, a gentle ping,
+>>
+>> Artyom: thx for your support, I hope the project will be useful for the QEMU community.
+>>
+>> Regards,
+>> Dmitry
+>>
+>>> On 14 Nov 2026, at 17:31, Artyom Tarasenko <atar4qemu@gmail.com> wrote:
+>>>
+>>>
+>>>
+>>> сб, 14 нояб. 2026 г., 17:21 Dmitry Pimenov <sun4qemu@gmail.com>:
+>>> This patch adds the reference to sun4v-qemu-kit; it builds the set
+>>> of firmware (hypervisor, OpenBoot and binary set of machine descriptions)
+>>> for the Niagara machine based on the OpenSPARC source code archive
+>>> with some changes and build tests. The kit can be used instead of
+>>> S10image/ firmware.
+>>>
+>>> Signed-off-by: Dmitry Pimenov <sun4qemu@gmail.com>
+>>>
+>>> Great work, Dmitry! This is really important step towards making OpenBoot really open.
+>>>
+>>> Acked-by: Artyom Tarasenko <atar4qemu@gmail.com>
+>>>
+>>> ---
+>>>
+>>> Artyom, Mark, please look at this project.
+>>>
+>>> docs/system/target-sparc64.rst | 4 ++++
+>>> 1 file changed, 4 insertions(+)
+>>>
+>>> diff --git a/docs/system/target-sparc64.rst b/docs/system/target-sparc64.rst
+>>> index 97e334b930..24d5883cf5 100644
+>>> --- a/docs/system/target-sparc64.rst
+>>> +++ b/docs/system/target-sparc64.rst
+>>> @@ -20,6 +20,10 @@ and is able to boot the disk.s10hw2 Solaris image.
+>>>                         -nographic -m 256 \
+>>>                         -drive if=pflash,readonly=on,file=/S10image/disk.s10hw2
+>>>
+>>> +Alternatively, sun4v-qemu-kit https://github.com/unix0cc/sun4v-qemu-kit contains
+>>> +a set of components (hypervisor, OpenBoot and machine descriptions) for building
+>>> +the Niagara firmware based on the OpenSPARC code.
+>>> +
+>>> QEMU emulates the following peripherals:
+>>>
+>>> -  UltraSparc IIi APB PCI Bridge
+>>> -- 
+>>> 2.43.0
+
+ATB,
+
+Mark.
+
 
