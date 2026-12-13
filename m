@@ -1,119 +1,149 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9D7606A31D
-	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 14:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8398606A31D
+	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 18:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rlnm.net header.i=@rlnm.net header.a=rsa-sha256 header.s=fm1 header.b=WEuh03CY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D9DjRRoT
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RBE9BNl7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WCoCsH63
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xckuI-0006tZ-P8; Sun, 13 Dec 2026 09:50:36 -0500
+	id 1xcnwi-0005Kz-TJ; Sun, 13 Dec 2026 13:05:21 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <git@rlnm.net>) id 1xchfJ-00024L-9e
- for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 06:22:53 -0500
-Received: from fhigh-b7-smtp.messagingengine.com ([202.12.124.158])
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xcnwa-0005D0-Os
+ for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 13:05:10 -0500
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <git@rlnm.net>) id 1xchfH-0008Ha-F6
- for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 06:22:53 -0500
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
- by mailfhigh.stl.internal (Postfix) with ESMTP id 1AC1B7A01FC
- for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 06:22:48 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
- by phl-compute-09.internal (MEProxy); Sun, 13 Dec 2026 06:22:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rlnm.net; h=cc
- :cc:content-transfer-encoding:content-type:content-type:date
- :date:from:from:in-reply-to:message-id:mime-version:reply-to
- :subject:subject:to:to; s=fm1; t=1797160968; x=1797247368; bh=HI
- h9DTAZQPeic+Vjo4XlXOQAMzs2ZTp5Z/OXV0+uMyg=; b=WEuh03CYiF+4fnm5oq
- 71+S0nMJ4aH4XD7OOBq5f1UK8t3In2JqVtwHe1G371Xh61WfZu/wSxIW2FddggNk
- lriI4SezKX2u6J5s1PpHmigiSzY1KAQ0FQ7rsaergBJsANcWTAKJNujJgbuTxsQ9
- FrhWx47UP7qwhkZRGFcdIuAV0QThI+0TWU38/VUY2VHrtAt6u7qlU5gpPNcYOSb4
- HhQpgaT1YgEsjDOl53wnzgEjVp0/yZ89YSMsiCdEJvMOtFMbh/Z5oHetERyiTPlu
- uXOeiX6q58nF++X9adVf1giC8zD/vVIsvcigzS7u7YqnFIy6e0+s0PcH6OvSpvOf
- CHIQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:cc:content-transfer-encoding
- :content-type:content-type:date:date:feedback-id:feedback-id
- :from:from:in-reply-to:message-id:mime-version:reply-to:subject
- :subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; t=1797160968; x=1797247368; bh=HIh9DTAZQPeic+Vjo4XlXOQAMzs2
- ZTp5Z/OXV0+uMyg=; b=D9DjRRoTV6Hg4AVVoqY1UPqEVXd+6pNP1c7Lyl9+wbN7
- PK43Y1VygnKmP9lI5vdJ2Mnpr6s9JnW15yJKNsiPVLit/0R8OJVMvBDjsfTLz1cr
- tj/2bgAopV3L1Dr3VV8V3MdbCp6DAMz2oqLnVh+vpDpYJgei43EOZ6Rrnc8R63Ah
- fqIB+0zKwPX0R3puQd3CZrQ7pKTRIhJbSwRRShqYhnH9b4Dc2d2ZVAJDQipqs9VQ
- PrgYYH7H70FZECv4kuJmXm4F0spZJLi5KHgbHAZIr8wuYvX7Pl/R8my8WccA+A66
- sci55Snqe4BUbOEZTwNM7ZHGzl2GzLbtMY03pnu3BA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=sign d=rlnm.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797160968; d=rlnm.net; mf=PGdpdEBybG5tLm5ldD4=;
- rt=PHFlbXUtdHJpdmlhbEBub25nbnUub3JnPg==;
- s=fm1:rsa-sha256:GtCMu3emx0ztgJFwfLi/PL2sKDP4NsQG/wXdkAtDTL7rHx0
- gFV9m3qDwvGy3RByGKQs1SqN7O/bcgitdVtsDrgqlQ9Fi4gro7YpXVbE4L8+6OiE
- 5/YSTK8XgPGu+jSaVh+CAFfAXn2w4V0v0faeUKPoqdvUy+MfF51mtd/Yh/FOX1Zl
- StsGr55B9+PRd+cLZnVstAu0qGNdSa+gNblqZ5qtdnzHkBAhzg8HDe4q3VScQKEg
- aNmxK4cUFrK3jSXSUFKLigA1Cb8SokHTj2FU57yWfapQLNS18qU9ISWKzjJyYHRu
- Lid06PxCEWU6GkEX3unZqVIaKm8jkk+TL72F6ag==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
- repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
- action=mi-m=1; hc=10;
- hn=cc,content-transfer-encoding,content-type,date,feedback-id,
- from,message-id,mime-version,subject,to;
-Message-Instance: m=1;
- h=sha256:26Gqlsv/QeWRsUxL4G6ZJPaN+PVFk6zzTa7GDGWPdC8=:uvlXXq1vacG1ViAeCuPnzRoYxLkjW7zNfs6K60rLS40=;
-X-ME-Sender: <xms:B4Aea-3CsUgpIP9XeMyQCqvhBnHXCqJphIRG-8EdrThLQbTILu86iQ>
- <xme:B4Aea3_TefyKYj0SFodhb-PrK6v236ofZLniZdeMpihtCL-zZfopCn2uXW93VBL1A
- ynX4WrKjoQIreCMWJr0_uitsV5fQbeZvQv2K_5kvwl2a0TirOBNZhY>
-X-ME-Received: <xmr:B4Aea_O5CbK_3LsJpaaCpE72TapkNndF5wtLlTo3XtIBtnqoBR6v6RxVhwxKHSy9nQ6vfcQCfr1HloKFp43N8ZdbSoVzQsTTc5tX3SErxiM>
-X-ME-Proxy-Cause: dmFkZTExGy6HYC/87S23xlY78oUzdV+5DT9bh0PrmWMQH8PvIQIGWLsIgeXESjFmCAZOz7
- eOSp8aHN3zDIs+WDcnQM3HBZWznh9lGxt232iFG5tnamPXKQf/kfrTHSdVmfq4ADmtptPI
- svBeECZVAeoJtq5wZz2DcVth0reXI/NCxmuU0XbkCCpGiA4F8X1MfQuyDkOjfpo/28sC6t
- tfTkfzY5RoMeMvr+CrLLMz4PsGZrKNQWqYiE7h2woM3T5/58Pm/hmw9SdfeT1XopmiQMbx
- PxKzIrckqKB907Mm5tYyZcD/7w8+qs/kie9f/JWUw1mWd0zTN2Cufp/4Q3CC5wkEy8EdIC
- eICdqDs0W4MUiqPN7zufNUzsd0+2NRhGDaWwq2auOfBWuj4owafLzcX1oNmCsP7O4ziXar
- vw6X09c7xGgNMlNbQovXe4QKOYxccLHevxJENbaWIsLKK8qUqt9Ku33Qm8+dKoGGRUUjpE
- LgcBb/h7UH23hwHUd3vikOxltXhYbOkC2jw2P+++R1xKwZOOdMWs2Uferd1dUpaL/KsTQn
- Geb59t7YB6+bxcw79bpxjHQGwox1tMzJ/JyCeXFSOt9WxQaFheFmWA0bEAKV1ZFlGcQQ/e
- wy/DG4B5IzGY6t/k19iON/KwU4szcgD+CIe3CjWtqlkxLwESyf3lXC8MQeSQ
-X-ME-Proxy: <xmx:B4Aea7eo2TYXCvr5SMfgZ4CAyoffbf99GyFus3kc-o_qRsAoe4FFxw>
- <xmx:CIAea-X8CliOtOZDVlIMFOZc086Gyiw3Qx-I0E9ucMk5pcSp19ruCA>
- <xmx:CIAeazjF-xhGFJYl9v48lsEmUr1eOeyWoamwWAo46h_7C4FxvYWEMA>
- <xmx:CIAea9-QPIyLiiXYdNDk9ZU6so5I6B5R-OgKDNrlcP_14grVWj3zyA>
- <xmx:CIAea0XiH1xEW9fSW2QCj9xXV6BSuToHwYbaP275NnutEQAAWcAb-_FK>
-Feedback-ID: ia99e48bb:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 06:22:46 -0500 (EST)
-From: Florian Albertz <git@rlnm.net>
-Date: Sun, 13 Dec 2026 12:22:25 +0100
-Subject: [PATCH] gdbstub: avoid reporting stale register values
+ (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
+ id 1xcnwY-0000uT-JQ
+ for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 13:05:08 -0500
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BDE3d072221844
+ for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 18:05:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ rACGt8ACk3hMz4iAGOt00+tGAZtTgUf/o+CvNOF0pOY=; b=RBE9BNl7xqrF+ZbY
+ RWpiwMYfpZ9q99GzAGBEYkai2KiOBHYmY48gOxl905xW1Ktv6LmGvJ04JfB5VN2J
+ olAjRm4bROaieqFN4O1+Qeo5naPNchInO/9ynOUMV2nIo8aJhS9LzKcOo02rd3CO
+ V/M4G+XPwbB0+MSh8tFtgOtgKVxNFVKBhdo1rpKiQf9OvntLZg77dyqNDKiNzIKs
+ bPmnGAN2d1dss0hdTec+Q3eVwb4SY6dMyFvSiVjygB3ME41+MUf3ZVErT4ufMs3N
+ gUJj0D3dB1RzVHKCLPknakYYUDB28YB5ItY33UCbS3vzcBpxUKxd27om5ariioJM
+ vNhX8g==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
+ [209.85.217.71])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrk7wk-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 18:05:02 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id
+ ada2fe7eead31-7db196d1845so2402286137.3
+ for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 10:05:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797185102; x=1797789902; darn=nongnu.org;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=rACGt8ACk3hMz4iAGOt00+tGAZtTgUf/o+CvNOF0pOY=;
+ b=WCoCsH63YFA8E2DxkpAMfJsZ4ot0mRkAJvEN6vs+0dnifE9u5ZgUBGRg/Cwvlnnp1F
+ 992pbVJKt8Lg1HB/wYpQTg4OiWmD7rRMY4rFn4hBePOJLCPVHjDYxAX2l1kKbVE9fu2p
+ TrKI/pWBQDdsFtqRBR9eD+zioKvIp9XW08y/Sp6EVo4LnhB2ctpXKzMREN6beZn0302/
+ MA2bUyktvs3e7qmfrTWa6BSK+mq1Pyj8YhuKlgWN0BXGupGpDrbPGmELAUlwIbX3la4B
+ eupQF2QV78LICiJStfjoSnq9bDerEz2HpLDwB2qV4cxSEnp2b4/7fLHUhTc9OxFlALXO
+ G5LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797185102; x=1797789902;
+ h=content-transfer-encoding:content-type:in-reply-to:content-language
+ :from:references:cc:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=rACGt8ACk3hMz4iAGOt00+tGAZtTgUf/o+CvNOF0pOY=;
+ b=Bd49bz7wxS5pUqWzBzpzkqHLCqHDUgx48nYcrIbdN03F4eekCUaWJ6hecX508g3sbQ
+ mX90kZ4L4YerOlLEFnrD779BIoQHeb7WrbhagT122+NNMtX2tgkCBd2zikbJle9dp7EG
+ UrXwLpowUGfVB5SmWtazncm6X2sRgfJMI68ESaUNJIHUfO80lEv1B1MirROSdlN3fEMQ
+ opEVobJ2I0bMdNwVlHWaExWSPcOt0FabzUCmO2zmzdR74fv6l9oI4VxgiV7AbMv5YfoY
+ DwwUkBL9oRdxCuuiqXDjuRCa5XhisCTx4EPm/qyqAj9ptaedJuV+ktfeyTGoS2jnScCl
+ AVlg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHXqFZg5W6QHLKX0NtmeCP5TZk+VQ5ZFw/5GplJRwUjpKj1BnXQNNM2XnRKc15Y6vKAD+AH9xIiNgF+2CQ=@nongnu.org
+X-Gm-Message-State: AB4q+uEideMGBhxa5s//QAOX2GGrJuXhY775oZPf2FW3qV4g3y9IoX8E
+ FRdieM2xPNzjIu89m/CmbcWV0jWSKSZimkNhByr2g3GGn8wDFbBDKRo4nnChE69Zcf/ZxDJoy0h
+ W8Q/CDN4k8YqepFQrggiuO625ZFp3dqQH0z2gB0go4FKigZa7OavCKI7GMBbm
+X-Gm-Gg: AZFdTZeZCNr23ymfbSsvg+zCmI1b4RccaqPT4TVsTWt39I0tTnNsANVfi7UHjGlW2nc
+ IOylpY9LUq4WCwjoJ9T20Prw5ygtUXQYizDLiQ9a3Svpwjfqo5hvqhFC3NPAs7lxVLkf0x6zlOv
+ ijW0Rq/MZU6//0uAd1Zg/7NMa7zaf0Qhn0gURj8YdUPAex1mTte891v69O3lqLKDlhXSoDXxid+
+ JxhEcaBF4YdYrmDtkuOQwiJzQUWeY01bnFsqk13rDNZwJxCYLBaKLL2wMC72k6h+fNMxObdAY1s
+ N4qJPL0g3bGl9yZqVzLsIAnJ9z4zla0aEwYoPsAAOlm5WmckhHt2s8S0I6veFkTW5DRkVEY6n5J
+ VN3SgGkao6TVanuNl5WRAOU6EbXnQHtmuQp1b0yPYzywDYyLocr5DtwW2OIRVKvXy+38OXcT+1v
+ UErVhdUKYCC6OC9wI9Eg==
+X-Received: by 2002:a05:6102:b02:b0:7db:1890:ba70 with SMTP id
+ ada2fe7eead31-7db8e185273mr2531273137.9.1797185101658; 
+ Sun, 13 Dec 2026 10:05:01 -0800 (PST)
+X-Received: by 2002:a05:6102:b02:b0:7db:1890:ba70 with SMTP id
+ ada2fe7eead31-7db8e185273mr2531267137.9.1797185101187; 
+ Sun, 13 Dec 2026 10:05:01 -0800 (PST)
+Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a4c5fa8sm181542935e9.13.2026.12.13.10.04.58
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 13 Dec 2026 10:05:00 -0800 (PST)
+Message-ID: <9cd387b0-0719-4e4d-8e4f-84e5f0967c51@oss.qualcomm.com>
+Date: Sun, 13 Dec 2026 19:04:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gdbstub: avoid reporting stale register values
+To: Florian Albertz <git@rlnm.net>, qemu-devel@nongnu.org,
+ Richard Henderson <richard.henderson@linaro.org>
+Cc: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ qemu-trivial@nongnu.org
+References: <20261213-fix-gdbstub-register-request-v1-1-65351dd71e95@rlnm.net>
+From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261213-fix-gdbstub-register-request-v1-1-65351dd71e95@rlnm.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-fix-gdbstub-register-request-v1-1-65351dd71e95@rlnm.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQoCMQyE4VdZcjZgK1H0VcSD7Y41HlZtWhGWf
- Xej3uaD4Z/JUBVGh2Gmipea3idHWA2Ur+epgHV0U1zHbYhhwxd9cxmTtZ64oqg1VB/PDmssQWQ
- vGTskIU88Kvz/yx9Pf1tPN+T2bdKyfADnXJO0gAAAAA==
-X-Change-ID: 20261213-fix-gdbstub-register-request-515595ce7eb5
-To: qemu-devel@nongnu.org
-Cc: =?utf-8?q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>, 
- =?utf-8?q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>, 
- qemu-trivial@nongnu.org, Florian Albertz <git@rlnm.net>
-X-Mailer: b4 0.15.2
-Received-SPF: pass client-ip=202.12.124.158; envelope-from=git@rlnm.net;
- helo=fhigh-b7-smtp.messagingengine.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA3MCBTYWx0ZWRfX/UT5kH/fnF/3
+ A6oonWYAMAEuK1tO0DmRPOwmeIaRM3uem2uYDuqn076bD3ya6SEbK7iNxwfw7PwctGp6Cd85qle
+ fSOO6xMFAhyYvaNe5YH+dkXmNjbYEhZSS34BFmVhBbvMuhPAQGvyGHjtsen649kdSvnC96v8BuX
+ vZ9mV7RqBXzuc8t8dWopf35lROHOJg5Umha361En4x/bhrPT9j/TmqorAw5i3JAPeGW4WMYBkCW
+ TT3cGbsU+g9oVb6xVj0WuJItTNSMZ6aQj+DrmNENNUNF+FVyxrKyD3QX5sMvluriqLqU+0Z+jo5
+ iAkoyxgF9FFkD1scl46ygGNjQ420I/GGB5LDVjDPrJKTQWwBeSEepJn8NMxc+pK0I340N5b3s9W
+ bTtrBRFHzHmw+1JfHt16i7uhfFabV41gpnhPJ9nvIZmq5CGW/yO7Vk/oL9zzjcDdLQKGZfEFwMZ
+ dkhoeuByYWFEskzzRaw==
+X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1ede4e cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vn0uIduhAAAA:8
+ a=pGLkceISAAAA:8 a=5E6FCWpz8KJiezboWt0A:9 a=QEXdDO2ut3YA:10
+ a=ODZdjJIeia2B_SHc_B0f:22 a=p9KQk5zEyKAniJv7wgcL:22
+X-Proofpoint-GUID: uSWrk0Q48p3wMGJGWoqEe7I2RtBl4zb7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA3MCBTYWx0ZWRfXx/5CZVO0Eumq
+ VG+sYgYyAS44z73GGBJpt7uLugqTt9L97F60J+9Jio5hPUwCHpyLDKYA+qwuMKsY9QbAfWPJwO4
+ 2O+a7fGy7kmMc7gfpfcErVw5QVw1k9U=
+X-Proofpoint-ORIG-GUID: uSWrk0Q48p3wMGJGWoqEe7I2RtBl4zb7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130070
+Received-SPF: pass client-ip=205.220.180.131;
+ envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Sun, 13 Dec 2026 09:50:28 -0500
 X-BeenThere: qemu-trivial@nongnu.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -124,62 +154,76 @@ List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-24.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Florian,
 
+On 13/12/26 12:22, Florian Albertz wrote:
+> 
+> 
+> ---
+> When connecting to qemu using the gdb stub, the lldb debugger uses `p`
+> messages to retrieve single register values. This is in contrast to
+> gdb, which always uses `g` messages to retrieve all registers at once.
+> 
+> Due to a missing `cpu_synchronize_state` call, qemus handler for `p`
+> messages currently reports stale values, resulting in broken lldb
+> behavior.
+> 
+> Some additional information (including packet logs of comparable gdb
+> and llvm sessions) can be found in the linked gitlab work item.
+> 
+> I failed to add a test because as far as I can tell, gdb only sends
+> `p` messages as a fallback and I found no easy way to provoke it to
+> send one inside a test.
+> 
+> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5157
+> Signed-off-by: Florian Albertz <git@rlnm.net>
+> ---
+>   gdbstub/gdbstub.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
+> index 38fe56a5d3..b5b4984948 100644
+> --- a/gdbstub/gdbstub.c
+> +++ b/gdbstub/gdbstub.c
+> @@ -1247,6 +1247,7 @@ static void handle_get_reg(GArray *params, void *user_ctx)
+>           return;
+>       }
+>   
+> +    cpu_synchronize_state(gdbserver_state.g_cpu);
 
----
-When connecting to qemu using the gdb stub, the lldb debugger uses `p`
-messages to retrieve single register values. This is in contrast to 
-gdb, which always uses `g` messages to retrieve all registers at once.
+Indeed. Someone also sent a patch for it and we were waiting for
+a reorg from Richard.
+https://lore.kernel.org/qemu-devel/2a5309b5-41af-4166-ba03-67bccfcdea18@oss.qualcomm.com/
 
-Due to a missing `cpu_synchronize_state` call, qemus handler for `p`
-messages currently reports stale values, resulting in broken lldb
-behavior.
+Richard, should we proceed merging 
+20260920023640.1861-1-bodenrandin1@gmail.com?
+That would be a 1-line change for you when rebasing your work.
 
-Some additional information (including packet logs of comparable gdb
-and llvm sessions) can be found in the linked gitlab work item.
-
-I failed to add a test because as far as I can tell, gdb only sends
-`p` messages as a fallback and I found no easy way to provoke it to
-send one inside a test.
-
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5157
-Signed-off-by: Florian Albertz <git@rlnm.net>
----
- gdbstub/gdbstub.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
-index 38fe56a5d3..b5b4984948 100644
---- a/gdbstub/gdbstub.c
-+++ b/gdbstub/gdbstub.c
-@@ -1247,6 +1247,7 @@ static void handle_get_reg(GArray *params, void *user_ctx)
-         return;
-     }
- 
-+    cpu_synchronize_state(gdbserver_state.g_cpu);
-     reg_size = gdb_read_register(gdbserver_state.g_cpu,
-                                  gdbserver_state.mem_buf,
-                                  gdb_get_cmd_param(params, 0)->val_ull);
-@@ -2521,4 +2522,3 @@ void gdb_create_default_process(GDBState *s)
-     process->attached = false;
-     process->target_xml = NULL;
- }
--
-
----
-base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
-change-id: 20261213-fix-gdbstub-register-request-515595ce7eb5
-
-Best regards,
---  
-Florian Albertz <git@rlnm.net>
+>       reg_size = gdb_read_register(gdbserver_state.g_cpu,
+>                                    gdbserver_state.mem_buf,
+>                                    gdb_get_cmd_param(params, 0)->val_ull);
+> @@ -2521,4 +2522,3 @@ void gdb_create_default_process(GDBState *s)
+>       process->attached = false;
+>       process->target_xml = NULL;
+>   }
+> -
+> 
+> ---
+> base-commit: 20c0565dea3cafee2ac9f1e9e28b4ee2b1df7746
+> change-id: 20261213-fix-gdbstub-register-request-515595ce7eb5
+> 
+> Best regards,
+> --
+> Florian Albertz <git@rlnm.net>
+> 
+> 
 
 
