@@ -1,150 +1,130 @@
 Received: from lists1p.gnu.org (lists1p.gnu.org [209.51.188.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD488606A31D
-	for <qemu-trivial@archiver.kernel.org>; Sun, 13 Dec 2026 21:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC07606A6BA
+	for <qemu-trivial@archiver.kernel.org>; Mon, 14 Dec 2026 11:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IDbCmke9;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aJlVNjt6
+	dkim=pass (2048-bit key, unprotected) header.d=nongnu.org header.i=@nongnu.org header.a=rsa-sha256 header.s=lists1p-gnu-org header.b=WdnaEpr6;
+	dkim=temperror header.d=weilnetz.de header.i=@weilnetz.de header.a=rsa-sha256 header.s=dkim1 header.b=dkF1Htqi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nongnu.org;
+	 s=lists1p-gnu-org; h=From:In-Reply-To:References:To:Subject:MIME-Version:
+	Date; bh=5qeVf0l8nrzQWVcSXvguhZdNL8d8fK45ZzWMbLtUGrk=; b=WdnaEpr6R4fpbRcD1ohb
+	bKdmVdansn8ehynNCRPhzpz31K1fOBuZRp7dsJcwE+Rk1m5P6G6hVEqF1nKbtgcld2BdNPSvjrEVR
+	ZFLunJN2VvuZnKjnJIJpTmljbGKXB9UCFuO+Zzqmh0xAKyAj60nNMOuTulzhJqN28WPWAJ+gCcINI
+	EatnFjXaO7PlDy4zSOS534m6NarysrCtFXRjQdlJBExim+zd22vj0u5Qh9DDyhaS87bkuAn0MRpvw
+	FxfQQ2u0IiOvxvjjmkgEuWQS9/BduhDQ9zQ0gGghxxmIIzE87M5Hr9hu/1MLLYN3vWqOJrnZThmwE
+	08ABsY1mLDONOg==;
 Received: from localhost ([::1] helo=lists1p.gnu.org)
 	by lists1p.gnu.org with esmtp (Exim 4.90_1)
 	(envelope-from <qemu-trivial-bounces@nongnu.org>)
-	id 1xcrLM-0002ai-B4; Sun, 13 Dec 2026 16:42:56 -0500
+	id 1xd3vI-0004G9-AZ; Mon, 14 Dec 2026 06:08:55 -0500
 Received: from eggs.gnu.org ([2001:470:142:3::10])
  by lists1p.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcrLH-0002Zt-MF
- for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 16:42:54 -0500
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <philmd@oss.qualcomm.com>)
- id 1xcrLF-00048h-NG
- for qemu-trivial@nongnu.org; Sun, 13 Dec 2026 16:42:51 -0500
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BD5jJDl3782780
- for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 21:42:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- bnFlfGVCdj1yIyiOUc3tTDu7hFoQW8ruLpKxe0N9zI8=; b=IDbCmke9AkrgEPGn
- nSSTIou8pyJwS4Ysq54Ac4BMU1GRMytfDG8ncn6yYZAQGVdlp63X9nK/VVPWVmXF
- eJmrOD3t9dI7QTxmc54nefQKODf41VuM5QWAHs98y+AzQifHAiws9kIBkwnpbqqe
- hyZTFK6GVfJRa01HLKCHt08vvtZECgjQK2Sp/wID0DBY7RU7DApPAzmYH/ez05yF
- xx4tzmjlLdydd6v7ydsQUWT4b90RH/mhQrVfaX2RQ8RWrDE19z92UdpmrkqVvuTa
- IgFmE0yH/8iV9BNhdRHE/9O85xiPg0LkjQQiMowcLvft8aUO1rkNJvlu0JcmjVV+
- qxjllw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyfrkjvp-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 21:42:46 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-55fc89a25dcso9231791cf.1
- for <qemu-trivial@nongnu.org>; Sun, 13 Dec 2026 13:42:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797198166; x=1797802966; darn=nongnu.org;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=bnFlfGVCdj1yIyiOUc3tTDu7hFoQW8ruLpKxe0N9zI8=;
- b=aJlVNjt64B2CRwYhaCTHMFN6zB7zMOR3OEkqvKyKLDWN291N1bRSm3ZhWr+uXOO/S0
- tAXbn8Nud5xzgA5kV//EkCIbCVSwb/xcVdvtmc5eQlm4kI0kcRVaQHeaCYnWu5XbXnN1
- sgvL03ZHqwMnukmiq4tebdgf5kjZ/Uul6uH60iVG1ptz/cKH8O/Fxy3zYLRLNSKNhz5W
- Dj1bQGAJhZ+SIwj5cX+3UUPfubiKqdf2dz5ufqQTEZuy+6dftDjFeZ2KGOEwkjVVRrvu
- 19FvA+j9hKCrDOqGAveprod2Jz9M7WiC6Ja8xaWGUNNm+GM2c4xbItgE/vMQCJcp0JbK
- dmVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797198166; x=1797802966;
- h=content-transfer-encoding:content-type:in-reply-to:from:references
- :cc:to:content-language:subject:user-agent:mime-version:date
- :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bnFlfGVCdj1yIyiOUc3tTDu7hFoQW8ruLpKxe0N9zI8=;
- b=bvFyu6l+3EK5X3q5dt/RAhH7HgWIbHMyDRbX6uOE+yXmjywyLG7Y9i3FOFhqgIEuLK
- 6KGWhgNuuKLdjl/fhortUvd7/QIIxwBkZhMEkhJgyQczsEbk2XY1H/ZZ4vX+YRl6Mm8j
- Xdj5sndXei6H4XG8ts7YyiWtUdCZbEKg85dKkyBUxwBGVuTU17or/FRq159X3YVgWvuS
- NC5hJpkfscHZBjtxuZd0G5mnRWZIF+yV2yLcwlU1msFdVUShDhD7/GOAl9yChFRi+vRn
- UFCrRX9QybfKmhvyg9rOcILH5J4WNznQ2MbnLmsFKvSOpvqgxr754vC0Bgz0yJCrz6Jd
- mugw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGdV3VQkZit3Ou0ikHbSrqstKTViQCAKQEl3tZ/2De5bU3Sj+UzlnSenV5p7tYeaRnPag5UooRWKy+NLsI=@nongnu.org
-X-Gm-Message-State: APuU4Z+GKbeJ3Z+ofCt0HSeS6aDylHlgnabuBD9D/kCd0yY/1q5PueEY
- 4lfQrjqoGesdjG34xSf78hlIG3RkU7VTHyp5SAoxpdWoId2nB+QEzjmvPL/W89EpRZoNDs1GReD
- sDuqgv22o3D+K+OCleXrT2k0thrxyCZjbSR6Czz/xsqn+VXdPgeRV3ODc9XZt
-X-Gm-Gg: AZFdTZdDvjb3nSqhWJpdTu1AAyzUKojmXh9wUjr1ZQ2x8e48+D/Nj8NUf92fawnVJ4T
- KZ97JS94jO2YYtL8wexgW3QAl8yUDqpFaqIq4MF3li5rprTjKgaLLECIsLEymZupRFdTXZUNgJ6
- gaGbQl7Zp9N/c9KOBZI1wYWtCNnFq03A9+b1QmMAbzD7WgqifieY1bwDKCAdEnZSlSpuf44Cc0u
- 8OjEDz6sr2jAUwaXNqs+jeK2yjMjrza6lhXa/Tm+x14lHvZdz0+UQKcqByrjeH84E4Bb1vPHw8m
- swDZ/d91vlAKokWe8Xu6jPO+f2mlWsVKcRmHUAZlYopxlpLe1H4ovMsClul+HKIaYSwuHI/NBw/
- zZzrfHSePNGVi0d85+RNqOuiR4GnGC7ouAGjdtPOAxqxBvtcZX7sMJd264EasdyRSPDsVXBixsf
- nDohqwhMEUJ9/yV/a3BQ==
-X-Received: by 2002:a05:622a:1a88:b0:536:6fc4:41fe with SMTP id
- d75a77b69052e-55ea6b5c0famr99445561cf.29.1797198165804; 
- Sun, 13 Dec 2026 13:42:45 -0800 (PST)
-X-Received: by 2002:a05:622a:1a88:b0:536:6fc4:41fe with SMTP id
- d75a77b69052e-55ea6b5c0famr99445251cf.29.1797198165352; 
- Sun, 13 Dec 2026 13:42:45 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64cc9ccf2sm5721401f8f.41.2026.12.13.13.42.42
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 13 Dec 2026 13:42:43 -0800 (PST)
-Message-ID: <242214f5-65f4-47ac-b530-6df5ed70eadb@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 22:42:41 +0100
+ (Exim 4.90_1) (envelope-from <sw@weilnetz.de>)
+ id 1xd3tv-0003zs-6z; Mon, 14 Dec 2026 06:07:34 -0500
+Received: from mail.weilnetz.de ([37.120.169.71]
+ helo=mail.v2201612906741603.powersrv.de)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <sw@weilnetz.de>)
+ id 1xd3ts-0002G1-Hi; Mon, 14 Dec 2026 06:07:26 -0500
+Received: from [192.168.178.195] (pd9ec3ca4.dip0.t-ipconnect.de
+ [217.236.60.164])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mail.v2201612906741603.powersrv.de (Postfix) with ESMTPSA id 38959DA0529;
+ Mon, 14 Dec 2026 12:07:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=weilnetz.de; s=dkim1; 
+ t=1797246437;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+ bh=5qeVf0l8nrzQWVcSXvguhZdNL8d8fK45ZzWMbLtUGrk=;
+ b=dkF1Htqi6vQXufNkhMq8lCgen8aigwperG571xD45OYScmczvPCA0fbGEaUruWBdqydfT3
+ ww7lCRjhewLx7so1/UU86EBHLWCQ3QUUOkXtxLjz5ZvHaNhEIMlLE7uouIND2BUuqxNty7
+ 46hkk38ZvtMfDyxXUs1GFjzAx8v3vHI=
+Authentication-Results: ORIGINATING;
+ auth=pass smtp.auth=stefan.weil@weilnetz.de smtp.mailfrom=sw@weilnetz.de
+Message-ID: <e9d8bdd7-634b-4a32-bfcf-856a7a887b0d@weilnetz.de>
+Date: Mon, 14 Dec 2026 12:07:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gdbstub: avoid reporting stale register values
-Content-Language: en-US
+Subject: Re: [PATCH for-11.2.0] scripts/nsis.py: Update for latest SDL2.dll
 To: Richard Henderson <richard.henderson@linaro.org>,
- Florian Albertz <git@rlnm.net>, qemu-devel@nongnu.org
-Cc: =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
- qemu-trivial@nongnu.org
-References: <20261213-fix-gdbstub-register-request-v1-1-65351dd71e95@rlnm.net>
- <9cd387b0-0719-4e4d-8e4f-84e5f0967c51@oss.qualcomm.com>
- <f4e6c11a-17db-49e5-9df4-acbd86f507be@linaro.org>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-In-Reply-To: <f4e6c11a-17db-49e5-9df4-acbd86f507be@linaro.org>
+ Michael Tokarev <mjt@tls.msk.ru>
+Cc: qemu-devel@nongnu.org, qemu-trivial@nongnu.org,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@gmail.com>
+References: <20261211050636.209019-1-sw@weilnetz.de>
+ <CAJ+F1CKLE71tXEMK=xN5b4acGzTaaHFCA6En3SgkeyEowJeHUw@mail.gmail.com>
+Autocrypt: addr=sw@weilnetz.de; keydata=
+ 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
+In-Reply-To: <CAJ+F1CKLE71tXEMK=xN5b4acGzTaaHFCA6En3SgkeyEowJeHUw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA4NSBTYWx0ZWRfX0kzUe8F1o1Ld
- 1swYnaQPHE94j6Rr6OUt2xis9XSxn5FYtQzf3XzuP3eJTX1hSEHmlgLG4kAsEFmzQv+1TENguWf
- 8+s+qiQXpezsa66XCa6C4TsCb5lHfqJHyTH4tphgGwg6Xr6Xu8ry2qcbu+vj8QZkhJ0Dx39NJWd
- +jH7xPbxmWbYYppszr0duESaUu6SO8gFl31mTsl7wR1jeQ0PAtG9MHuupTINzgMSQdDgI7YpsAJ
- SVtpn0lrDkjCbchuFTdBTFgkDfLx8jmJWKk5NLypKI5BLME8HSS9lugNYD38xROQWQR3LWlUJ4A
- yVRko4DcKB2h6GuVDtyJicbPGFvRW61uO70shfM+6/jfCUr0yQG1nR+dsB5Bwd5K7Q1EsEr05xA
- YzOm+v9CAm7KfrRgGLKbSBDGUpLDjptvMlINKBPjy00uwYrei3RYcSVI1/QqLS6V31s05meWa1u
- W/uRzzJhK7ZpdQ8GFjQ==
-X-Authority-Analysis: v=2.4 cv=AMzCycPh c=1 sm=1 tr=0 ts=6b1f1156 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=p0WdMEafAAAA:8 a=VwQbUJbxAAAA:8 a=vn0uIduhAAAA:8 a=EUspDBNiAAAA:8
- a=pGLkceISAAAA:8 a=hRR8YVeGok6tQhmiX5IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22 a=p9KQk5zEyKAniJv7wgcL:22
-X-Proofpoint-GUID: jwRBgfLF8Gy2rt7Cau5gV2_tetZAE-5M
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA4NSBTYWx0ZWRfXwcWyxQtthy8Q
- HMzZVlB5AVSZPUqpjsQGuhceOKmja74Lh5h2sgvdY1UQF0+7ML9hvLGqtD9SSFphL3nsoTtx4OR
- viTnuO0Wu1zP2FxwnMAyVzXYcGx2wZA=
-X-Proofpoint-ORIG-GUID: jwRBgfLF8Gy2rt7Cau5gV2_tetZAE-5M
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130085
-Received-SPF: pass client-ip=205.220.180.131;
- envelope-from=philmd@oss.qualcomm.com; helo=mx0b-0031df01.pphosted.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
+X-Rspamd-Queue-Id: 38959DA0529
+X-Spamd-Bar: -
+X-Spamd-Result: default: False [-1.60 / 10.00]; BAYES_HAM(-3.00)[100.00%];
+ SUSPICIOUS_RECIPS(1.50)[]; MIME_GOOD(-0.10)[text/plain];
+ MIME_TRACE(0.00)[0:+]; TAGGED_RCPT(0.00)[];
+ ASN(0.00)[asn:3320, ipnet:217.224.0.0/11, country:DE];
+ ARC_NA(0.00)[]; RCVD_COUNT_ZERO(0.00)[0];
+ MID_RHS_MATCH_FROM(0.00)[]; FREEMAIL_ENVRCPT(0.00)[gmail.com];
+ DKIM_SIGNED(0.00)[weilnetz.de:s=dkim1]; FROM_HAS_DN(0.00)[];
+ TO_DN_SOME(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
+ FREEMAIL_CC(0.00)[nongnu.org,gmail.com];
+ TO_MATCH_ENVRCPT_ALL(0.00)[]; RCPT_COUNT_FIVE(0.00)[5]
+X-Rspamd-Action: no action
+X-Rspamd-Server: v2201612906741603
+Received-SPF: pass client-ip=37.120.169.71; envelope-from=sw@weilnetz.de;
+ helo=mail.v2201612906741603.powersrv.de
+X-Spam_score_int: -16
+X-Spam_score: -1.7
+X-Spam_bar: -
+X-Spam_report: (-1.7 / 5.0 requ) BAYES_00=-1.9, DKIM_INVALID=0.1,
+ DKIM_SIGNED=0.1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=no autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: qemu-trivial@nongnu.org
 X-Mailman-Version: 2.1.29
@@ -155,69 +135,74 @@ List-Post: <mailto:qemu-trivial@nongnu.org>
 List-Help: <mailto:qemu-trivial-request@nongnu.org?subject=help>
 List-Subscribe: <https://lists.nongnu.org/mailman/listinfo/qemu-trivial>,
  <mailto:qemu-trivial-request@nongnu.org?subject=subscribe>
+Reply-to:  Stefan Weil <sw@weilnetz.de>
+From:  Stefan Weil via <qemu-trivial@nongnu.org>
 Sender: qemu-trivial-bounces+qemu-trivial=archiver.kernel.org@nongnu.org
-X-Spam-Status: No, score=-22.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 13/12/26 20:58, Richard Henderson wrote:
-> On 12/14/26 05:04, Philippe Mathieu-Daudé wrote:
->> Hi Florian,
+Am 11.12.26 um 07:08 schrieb Marc-André Lureau:
+
+> On Fri, Dec 11, 2026 at 9:09 AM Stefan Weil via qemu development
+> <qemu-devel@nongnu.org> wrote:
+>> MSYS2 now uses SDL3.dll. QEMU still uses SDL2.dll which loads SDL3.dll at runtime.
 >>
->> On 13/12/26 12:22, Florian Albertz wrote:
->>>
->>>
->>> ---
->>> When connecting to qemu using the gdb stub, the lldb debugger uses `p`
->>> messages to retrieve single register values. This is in contrast to
->>> gdb, which always uses `g` messages to retrieve all registers at once.
->>>
->>> Due to a missing `cpu_synchronize_state` call, qemus handler for `p`
->>> messages currently reports stale values, resulting in broken lldb
->>> behavior.
->>>
->>> Some additional information (including packet logs of comparable gdb
->>> and llvm sessions) can be found in the linked gitlab work item.
->>>
->>> I failed to add a test because as far as I can tell, gdb only sends
->>> `p` messages as a fallback and I found no easy way to provoke it to
->>> send one inside a test.
->>>
->>> Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/5157
->>> Signed-off-by: Florian Albertz <git@rlnm.net>
->>> ---
->>>   gdbstub/gdbstub.c | 2 +-
->>>   1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/gdbstub/gdbstub.c b/gdbstub/gdbstub.c
->>> index 38fe56a5d3..b5b4984948 100644
->>> --- a/gdbstub/gdbstub.c
->>> +++ b/gdbstub/gdbstub.c
->>> @@ -1247,6 +1247,7 @@ static void handle_get_reg(GArray *params, void 
->>> *user_ctx)
->>>           return;
->>>       }
->>> +    cpu_synchronize_state(gdbserver_state.g_cpu);
+>> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4894
+>> Signed-off-by: Stefan Weil <sw@weilnetz.de>
+> Reviewed-by: Marc-André Lureau <marcandre.lureau@redhat.com>
+
+
+Richard, should the patch be included in the new release? If yes: do you 
+need a pull request from me?
+
+Michael, the patch is also required for new builds of old releases 
+because MSYS2 updated SDL2 which now wants to load SDL3. Building works 
+without the patch, but the result won't work with SDL2 display or audio.
+
+Stefan W.
+
+
+>> ---
 >>
->> Indeed. Someone also sent a patch for it and we were waiting for
->> a reorg from Richard.
->> https://lore.kernel.org/qemu-devel/2a5309b5-41af-4166- 
->> ba03-67bccfcdea18@oss.qualcomm.com/
+>> This is a last minute fix for 11.2.0. I missed the related issue until today.
 >>
->> Richard, should we proceed merging 20260920023640.1861-1- 
->> bodenrandin1@gmail.com?
->> That would be a 1-line change for you when rebasing your work.
-> 
-> What have I got pending that would have been blocking for gdbstub?
-
-"accel/tcg: Use IntervalTree for breakpoints and watchpoints"
-
-> Anyway, sure.
-
-Thanks.
-
+>> QEMU should switch from SDL2 to SDL3, but for now this fixes new builds
+>> of the installer for Windows.
+>>
+>> Regards,
+>> Stefan W.
+>>
+>>   scripts/nsis.py | 9 +++++++++
+>>   1 file changed, 9 insertions(+)
+>>
+>> diff --git a/scripts/nsis.py b/scripts/nsis.py
+>> index 33069f4a86e..7c6e87d71dc 100644
+>> --- a/scripts/nsis.py
+>> +++ b/scripts/nsis.py
+>> @@ -36,6 +36,15 @@ def find_deps(exe_or_dll, search_path, analyzed_deps):
+>>               continue
+>>
+>>           analyzed_deps.add(dep)
+>> +
+>> +        # Special case: sdl2-compat loads SDL3.dll at runtime via LoadLibrary
+>> +        # which objdump doesn't detect. We need to explicitly check for it.
+>> +        if dep.upper() == "SDL2.DLL":
+>> +            sdl3_dll = os.path.join(search_path, "SDL3.dll")
+>> +            if os.path.exists(sdl3_dll) and "SDL3.dll" not in analyzed_deps:
+>> +                analyzed_deps.add("SDL3.dll")
+>> +                deps.append(sdl3_dll)
+>> +
+>>           # locate the dll dependencies recursively
+>>           analyzed_deps, rdeps = find_deps(dll, search_path, analyzed_deps)
+>>           deps.extend(rdeps)
+>> --
+>> 2.47.3
+>>
+>>
+>
 
